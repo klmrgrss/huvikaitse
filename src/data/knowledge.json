@@ -1,5 +1,5 @@
 {
-  "syncedAtIso": "2026-11-30T08:00:04Z",
+  "syncedAtIso": "2026-11-30T08:39:52Z",
   "syncedAtDisplay": "30.11.2026",
   "basePath": "/huvikaitse",
   "site": {
@@ -548,14 +548,14 @@
       "riigikoguPillars": [
         "3. Väärtuspõhised, tasakaalustatud ja koostöised riigihanked"
       ],
-      "updated": "2026-11-23",
+      "updated": "2026-11-30",
       "order": 99,
       "summary": "Avaliku raha tulemuslik kasutamine eeldab ehitushangetes liikumist pelgalt madalaima alghinna hindamiselt elukaare väärtuse, kvaliteedi ja professionaalse teostusvõimekuse hindamisele.",
       "keyPoints": [
         "Avaliku raha tulemuslik kasutamine eeldab ehitushangetes liikumist pelgalt madalaima alghinna hindamiselt elukaare väärtuse, kvaliteedi ja professionaalse teostusvõimekuse hindamisele."
       ],
       "redLines": [],
-      "markdown": "<div class=\"callout callout-tip\">\n<div class=\"callout-title\">Põhiseisukoht</div>\n\nAvaliku raha tulemuslik kasutamine eeldab ehitushangetes liikumist pelgalt madalaima alghinna hindamiselt elukaare väärtuse, kvaliteedi ja professionaalse teostusvõimekuse hindamisele.\n\n</div>\n\n## Põhimõtted ja lahendused\n\n- **Elukaare väärtus madalaima soetushinna asemel:** ehitise tegelik maksumus kujuneb aastakümnete pikkuses kasutuses — hangete hindamiskriteeriumid peavad arvestama kvaliteeti, energiatõhusust, ülalpidamiskulu ja töökindlust.\n- **Projekti keerukusele vastav hankemudel:** keerukamate ja suuremahuliste objektide puhul tuleb rakendada koostööpõhiseid hankemudeleid (sh allianss- ja integreeritud projektiteostus), mis seovad tellija, projekteerija ja ehitaja ühise lõpptulemuse nimel juba varases etapis.\n- **EVS 915 standardi järjepidev rakendamine:** ehitustööde riigihangete standard annab läbipaistva, õiguskindla ja kõigile turuosalistele arusaadava raamistiku väärtuspõhiste hangete läbiviimiseks.\n- **Meeskonna ja pädevuse sisuline hindamine:** kvaliteedikriteeriumid peavad hindama reaalselt tööd elluviiva meeskonna kompetentsi, töökorraldust ja varasemat usaldusväärsust, mitte formaalset paberimajandust.\n\n## Taust ja mõju\n\nEestis domineerib riigihangetes endiselt madalaima hinna kriteerium (üle 80% hangetest, võrreldes näiteks Soome ~54%-ga), mis pärsib innovatsiooni, soodustab vaidlusi ning toob sageli kaasa kõrgemad ülalpidamis- ja remondikulud. Väärtuspõhine ja koostöine hankekultuur loob tervema konkurentsi, tõstab ehitussektori tootlikkust ning tagab avalikule sektorile ja ühiskonnale paremad, kestlikumad hooned ja rajatised.\n\n## Seotud raamistik ja partnerid\n\n- **Partnerid / osapooled:** Rahandusministeerium, RKAS, RKIK, Transpordiamet, Tallinna Linnavaraamet, kohalikud omavalitsused, Ehituse osapoolte töögrupp\n- **Õigusaktid / raamistik:** Riigihangete seadus (RHS), standard EVS 915\n- **Ehituse pikk vaade 2035:** [Ehituse pikk vaade 2035 (kokkulepe ja seire)](/huvikaitse/teemad/ehituse-pikk-vaade-2035-kokkulepe-ja-seire/) — Eesmärk 3 (tegevused 3.2, 3.3, 3.4)",
+      "markdown": "<div class=\"callout callout-tip\">\n<div class=\"callout-title\">Põhiseisukoht</div>\n\nAvaliku raha tulemuslik kasutamine eeldab ehitushangetes liikumist pelgalt madalaima alghinna hindamiselt elukaare väärtuse, kvaliteedi ja professionaalse teostusvõimekuse hindamisele.\n\n</div>\n\n## Põhimõtted ja lahendused\n\n- **Elukaare väärtus madalaima soetushinna asemel:** ehitise tegelik maksumus kujuneb aastakümnete pikkuses kasutuses — hangete hindamiskriteeriumid peavad arvestama kvaliteeti, energiatõhusust, ülalpidamiskulu ja töökindlust.\n- **Projekti keerukusele vastav hankemudel:** keerukamate ja suuremahuliste objektide puhul tuleb rakendada koostööpõhiseid hankemudeleid (sh allianss- ja integreeritud projektiteostus), mis seovad tellija, projekteerija ja ehitaja ühise lõpptulemuse nimel juba varases etapis.\n- **EVS 915 standardi järjepidev rakendamine:** ehitustööde riigihangete standard annab läbipaistva, õiguskindla ja kõigile turuosalistele arusaadava raamistiku väärtuspõhiste hangete läbiviimiseks.\n- **Meeskonna ja pädevuse sisuline hindamine:** kvaliteedikriteeriumid peavad hindama reaalselt tööd elluviiva meeskonna kompetentsi, töökorraldust ja varasemat usaldusväärsust, mitte formaalset paberimajandust.\n- **Tellija sisuline kohalolu, varajane kaasamine ja aeg alternatiivideks:** keerukamate projektide õnnestumine eeldab, et tellija on ise otsustusprotsessis aktiivselt sees ega hajuta vastutust üksikute töölõikude kaupa eraldi hangetesse. Ehitaja varajane kaasamine ja projekteerijale antud aeg võrrelda alternatiivseid lahendusi koos nende tegeliku rahalise mõjuga hoiab ära osapoolte asumise kaitsepositsioonidesse.\n\n## Õige hankemudel õigele objektile\n\nÜkski hankemudel ei sobi universaalselt kõigile objektidele — määrav on ehitise tehniline keerukus, määramatus ja riskide iseloom. Mida suurem on ehitise keerukus või tundmatute asjaolude osakaal, seda olulisem on valida koostöine hankemudel (nt allianss või muu varajase kaasamisega koostöövorm), kus tellija, projekteerija ja ehitaja töötavad ühise eesmärgi nimel juba ettevalmistusetapis.\n\n| Objekti iseloom ja määramatus | Risk jäiga / 100% madalaima hinna mudeli korral | Sobivaim hankemudel ja fookus |\n|---|---|---|\n| **Keerukas rekonstrueerimine ja renoveerimine** *(sh muinsuskaitse, olemasolevad tehnosüsteemid)* | Suur varjatud konstruktsiooni- ja võrgurisk; ühe jäiga lahenduse ettekirjutamine tekitab vältimatult lisatöid, seisakuid ja vaidlusi | Varajase kaasamisega koostöine mudel või allianss; piisav aeg uuringuteks ja alternatiivsete lahenduste võrdlemiseks |\n| **Innovatiivsed ja esmakordsed lahendused** *(uued konstruktsiooni-, energiatõhusus-, kaitse- või taristulahendused)* | Projekteerija peab üksi „ainsa õige“ lahenduse kivisse raiuma ilma ehitustehnoloogia ja tegeliku maksumuse tagasisideta | Allianss või läbirääkimistega / dialoogiga koostööhange, kus alternatiive hinnatakse koos tellija ja ehitajaga |\n| **Kõrge liidese- või ajasurve ning toimiv keskkond** *(haiglad, koolid, kriisiobjektid, suured taristusõlmed)* | Tööde jupitamine eraldi hangeteks hajutab vastutuse ning tellija delegeerib otsustuskoorma konfliktsetesse lepingutesse | Terviklik koostööhange, kus tellija juhib protsessi meeskonna sees ning riskid ja nende rahaline mõju kaardistatakse ühiselt enne ehitust |\n| **Suuremahuline avalik objekt ilma sisulise kvaliteedihindamiseta** | 100% hinnapõhine valik pärsib elukaare optimeerimist ja alternatiivide otsimist | Väärtuspõhine hange (EVS 915), sisulised meeskonna-, töökorralduse ja elukaarekriteeriumid; keerukamatel juhtudel koostöine kaheetapiline või allianssmudel |\n| **Standardne, korduv ja lõpuni läbi projekteeritud objekt** | Keeruka koostöömudeli halduskulu ei pruugi end ära tasuda | Läbipaistev peatöövõtt koos kvaliteetse projekti, ETÜ ja indekseerimisega |\n\n## Taust ja mõju\n\nEestis domineerib riigihangetes endiselt madalaima hinna kriteerium (üle 80% hangetest, võrreldes näiteks Soome ~54%-ga), mis pärsib innovatsiooni, soodustab vaidlusi ning toob sageli kaasa kõrgemad ülalpidamis- ja remondikulud. Väärtuspõhine ja koostöine hankekultuur loob tervema konkurentsi, tõstab ehitussektori tootlikkust ning tagab avalikule sektorile ja ühiskonnale paremad, kestlikumad hooned ja rajatised.\n\n## Seotud raamistik ja partnerid\n\n- **Partnerid / osapooled:** Rahandusministeerium, RKAS, RKIK, Transpordiamet, Tallinna Linnavaraamet, kohalikud omavalitsused, Ehituse osapoolte töögrupp\n- **Õigusaktid / raamistik:** Riigihangete seadus (RHS), standard EVS 915\n- **Ehituse pikk vaade 2035:** [Ehituse pikk vaade 2035 (kokkulepe ja seire)](/huvikaitse/teemad/ehituse-pikk-vaade-2035-kokkulepe-ja-seire/) — Eesmärk 3 (tegevused 3.2, 3.3, 3.4)",
       "backlinks": [
         {
           "title": "Ehituse pikk vaade 2035 (kokkulepe ja seire)",
@@ -1024,6 +1024,110 @@
       ],
       "marginHeading": "Metoodika ja allikad",
       "marginMarkdown": "- **Maksutulu (2025 tegelik laekumine, EMTA / RM):** kütuseaktsiis 556,0 M€, mootorsõidukimaks 87,1 M€, sõiduki registreerimistasu 64,2 M€, veoautode teekasutustasu 25,5 M€ ja raskeveokimaks 4,6 M€ (kokku 737,4 M€).\n- **Teede rahastus (TRAM teehoiukava 2026–2029 ja RM riigieelarve):** 2025. a riigiteede baaseelarve oli 167,5 M€ (lisaeelarvest +12 M€) ning KOV kohalike teede toetusfond 29,3 M€ (samal tasemel ka 2026. a). 2026. a riigiteede kava on 281,4 M€, millest 192,9 M€ tuleb Eesti maksutulust ja 88,5 M€ välisvahenditest.\n- **Taust ja põhimõte:** varasem Teeseaduse § 16 sidus vähemalt 75% kütuseaktsiisist teehoiuga. Läbipaistev iga-aastane võrdlus maksutulu, omavahendite ja säilitamisvajaduse vahel loob aluse remondivõla peatamiseks (vt [Pikk investeerimisvaade](/huvikaitse/teemad/pikk-investeerimisvaade/))."
+    },
+    "procurementMonitor": {
+      "id": "hankeseire",
+      "heading": "Avalikud ehitus- ja projekteerimishanked (RHR seire)",
+      "intro": "Kolmanda suure sammu (avalik sektor targa tellijana) tegelikku seisu mõõdab otse Riigihangete registri (RHR) avaandmetest arvutatud väärtuspõhiste ja koostöiste hangete osakaal. Periood: **01–11.2026** *(avaliku sektori hankijad; korteriühistute ja erasektori toetushanked on välja jäetud)*.",
+      "rows": [
+        {
+          "label": "Ehitustööd kokku (CPV 45)",
+          "count": "2064",
+          "vbDisplay": "2,7%",
+          "poDisplay": "97,3%",
+          "vbPct": 2.7,
+          "poPct": 97.3,
+          "detail": "Väärtuspõhiseid 56 tk (23,4% eeldatavast mahust; 2025: 3,1%)"
+        },
+        {
+          "label": "Suured ehitushanked ≥ 1 M€ (CPV 45)",
+          "count": "121",
+          "vbDisplay": "17,4%",
+          "poDisplay": "82,6%",
+          "vbPct": 17.4,
+          "poPct": 82.6,
+          "detail": "Väärtuspõhiseid 21 tk · koostöiseid menetlusi 4 tk (2025: 10,0%)"
+        },
+        {
+          "label": "Suurprojektid ≥ 5 M€ (CPV 45)",
+          "count": "30",
+          "vbDisplay": "23,3%",
+          "poDisplay": "76,7%",
+          "vbPct": 23.3,
+          "poPct": 76.7,
+          "detail": "Väärtuspõhiseid 7 tk (186,0 / 638,0 M€) · koostöiseid 4 tk"
+        },
+        {
+          "label": "Projekteerimine ja arhitektuur (CPV 71)",
+          "count": "593",
+          "vbDisplay": "10,8%",
+          "poDisplay": "89,2%",
+          "vbPct": 10.8,
+          "poPct": 89.2,
+          "detail": "Väärtuspõhiseid 64 tk (sh ideekonkursid; 2025: 13,3%)"
+        }
+      ],
+      "buyersHeading": "Suurtellijate võrdlus (01–11.2026, CPV 45 + 71)",
+      "buyersHeaders": [
+        "Hankija",
+        "Hankeid",
+        "Väärtuspõhiseid",
+        "Osakaal",
+        "Koostöiseid menetlusi"
+      ],
+      "buyersRows": [
+        [
+          "Riigi Kinnisvara AS (RKAS)",
+          "83",
+          "13",
+          "15,7%",
+          "1"
+        ],
+        [
+          "Riigi Kaitseinvesteeringute Keskus (RKIK)",
+          "22",
+          "1",
+          "4,5%",
+          "7"
+        ],
+        [
+          "Transpordiamet",
+          "160",
+          "12",
+          "7,5%",
+          "0"
+        ],
+        [
+          "Rail Baltic Estonia OÜ",
+          "12",
+          "0",
+          "0,0%",
+          "0"
+        ],
+        [
+          "Tallinna linn (ametid)",
+          "139",
+          "11",
+          "7,9%",
+          "0"
+        ],
+        [
+          "Tartu linn",
+          "61",
+          "1",
+          "1,6%",
+          "1"
+        ],
+        [
+          "Muud avalikud hankijad",
+          "2180",
+          "82",
+          "3,8%",
+          "18"
+        ]
+      ],
+      "marginHeading": "Metoodika ja allikad",
+      "marginMarkdown": "- **Allikas:** Riigihangete registri (RHR) avalikud eForms XML avaandmed (`riigihanked.riik.ee`, uuendatud 2026-11-30). Iga hange on arvestatud üks kord (`ContractFolderID` põhjal).\n- **Väärtuspõhine vs madalaim hind:** väärtuspõhiseks loetakse hanked, kus RHR hindamiskriteeriumides on lisaks hinnale (või selle asemel) kvaliteedi- või elukaarekulu kriteerium (`quality` / `cost`).\n- **Koostöine menetlus:** konkurentsipõhine läbirääkimistega menetlus, võistlev dialoog, innovatsioonipartnerlus või allianss-/kaheetapiline hange. Lepingu sõlmimise teadete (`notice_award`) põhjal oli 2026. a ehitushangetel keskmiselt **5,8** (mediaan 5,0) pakkujat.\n- **Mida avaandmed ei näita:** RHR XML ei kajasta kvaliteedikriteeriumide sisulist taset ega tellija tegelikku kaasatust eeltöös ja alternatiivide otsimisel (vt mudelivaliku põhimõtteid kaardil [Väärtuspõhised hanked](/huvikaitse/teemad/vaartuspohised-hanked/))."
     },
     "actions": [
       {
@@ -1881,20 +1985,20 @@
         "name": "**Madalaima hinna kriteeriumiga ehitus- ja projekteerimishangete osakaal** (% hangete arvust ja mahust)",
         "step": "Samm 3 (`3.4`)",
         "stepCode": "Samm 3",
-        "baseline": "84% *(üldine, 2020)*",
+        "baseline": "Ehitus (CPV 45): 97,3% (≥1 M€: 82,6%); projekteerimine: 89,2% (01–11.2026)",
         "target": "**≤ 50% (2030)** *(vrd Soome 54%)*",
-        "source": "Riigihangete register (RHR) / RAM",
-        "frequency": "1× aastas",
+        "source": "Riigihangete register (RHR XML avaandmed)",
+        "frequency": "Kvartaalne",
         "cells": [
           "**9**",
           "**Madalaima hinna kriteeriumiga ehitus- ja projekteerimishangete osakaal** (% hangete arvust ja mahust)",
           "**Samm 3 (`3.4`)**",
-          "84% *(üldine, 2020)*",
+          "Ehitus (CPV 45): 97,3% (≥1 M€: 82,6%); projekteerimine: 89,2% (01–11.2026)",
           "**≤ 50% (2030)** *(vrd Soome 54%)*",
-          "Riigihangete register (RHR) / RAM",
-          "1× aastas"
+          "Riigihangete register (RHR XML avaandmed)",
+          "Kvartaalne"
         ],
-        "searchText": "**9** **madalaima hinna kriteeriumiga ehitus- ja projekteerimishangete osakaal** (% hangete arvust ja mahust) **samm 3 (`3.4`)** 84% *(üldine, 2020)* **≤ 50% (2030)** *(vrd soome 54%)* riigihangete register (rhr) / ram 1× aastas"
+        "searchText": "**9** **madalaima hinna kriteeriumiga ehitus- ja projekteerimishangete osakaal** (% hangete arvust ja mahust) **samm 3 (`3.4`)** ehitus (cpv 45): 97,3% (≥1 m€: 82,6%); projekteerimine: 89,2% (01–11.2026) **≤ 50% (2030)** *(vrd soome 54%)* riigihangete register (rhr xml avaandmed) kvartaalne"
       },
       {
         "id": "10",

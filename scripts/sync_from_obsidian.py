@@ -288,6 +288,7 @@ def parse_pikk_vaade_dashboard(meta: dict, body_resolved: str) -> dict:
     kpis = []
     kpis_intro = ""
     transport_funding = None
+    procurement_monitor = None
     extra_sections = []
 
     color_map = {
@@ -394,6 +395,68 @@ def parse_pikk_vaade_dashboard(meta: dict, body_resolved: str) -> dict:
                 "heading": heading,
                 "intro": intro,
                 "rows": tf_rows,
+                "marginHeading": margin_heading,
+                "marginMarkdown": convert_callouts_to_html(margin_md),
+            }
+            continue
+
+        if "ehitus-ja-projekteerimishanked" in h_slug or "rhr-seire" in h_slug:
+            # Split into main table + optional ### Suurtellijate... + ### Metoodika...
+            sub_matches = list(re.finditer(r"^###\s+(.+?)\s*$", content, flags=re.M))
+            main_part = content[: sub_matches[0].start()].strip() if sub_matches else content
+            intro, _, rows = extract_first_table_and_intro(main_part)
+
+            def parse_pct(s: str) -> float:
+                s_clean = re.sub(r"[^0-9,.-]", "", s).replace(",", ".")
+                try:
+                    return max(0.0, min(100.0, float(s_clean)))
+                except ValueError:
+                    return 0.0
+
+            pm_rows = []
+            for r in rows:
+                if len(r) < 4:
+                    continue
+                vb_pct = parse_pct(r[2])
+                po_pct = parse_pct(r[3])
+                pm_rows.append({
+                    "label": r[0].replace("**", "").strip(),
+                    "count": r[1].replace("**", "").strip(),
+                    "vbDisplay": r[2].replace("**", "").strip(),
+                    "poDisplay": r[3].replace("**", "").strip(),
+                    "vbPct": vb_pct,
+                    "poPct": po_pct,
+                    "detail": r[4].strip() if len(r) > 4 else "",
+                })
+
+            buyers_heading = ""
+            buyers_headers = []
+            buyers_rows = []
+            margin_heading = "Metoodika ja allikad"
+            margin_md = ""
+
+            for idx, sm in enumerate(sub_matches):
+                sub_title = sm.group(1).strip()
+                sub_end = sub_matches[idx + 1].start() if idx + 1 < len(sub_matches) else len(content)
+                sub_body = content[sm.end() : sub_end].strip()
+                sub_slug = slugify(sub_title)
+                if "suurtellija" in sub_slug or "hankija" in sub_slug:
+                    buyers_heading = sub_title
+                    _, b_headers, b_rows = extract_first_table_and_intro(sub_body)
+                    buyers_headers = b_headers
+                    buyers_rows = b_rows
+                else:
+                    margin_heading = sub_title
+                    margin_md = sub_body
+
+            procurement_monitor = {
+                "id": "hankeseire",
+                "heading": heading,
+                "intro": intro,
+                "rows": pm_rows,
+                "buyersHeading": buyers_heading,
+                "buyersHeaders": buyers_headers,
+                "buyersRows": buyers_rows,
                 "marginHeading": margin_heading,
                 "marginMarkdown": convert_callouts_to_html(margin_md),
             }
@@ -583,6 +646,7 @@ def parse_pikk_vaade_dashboard(meta: dict, body_resolved: str) -> dict:
         "kpiHeaders": kpi_headers,
         "steps": steps_summary,
         "transportFunding": transport_funding,
+        "procurementMonitor": procurement_monitor,
         "actions": actions,
         "kpis": kpis,
         "extraSections": extra_sections,

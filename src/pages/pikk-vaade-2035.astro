@@ -7,6 +7,7 @@ const base = data.basePath || '/huvikaitse';
 const pv = data.pikkVaade || {};
 const steps = pv.steps || [];
 const tf = pv.transportFunding || null;
+const pm = pv.procurementMonitor || null;
 const actions = pv.actions || [];
 const kpis = pv.kpis || [];
 const kpiCards = pv.kpiCards || [];
@@ -58,6 +59,9 @@ function kpiCellClass(header: string, idx: number): string {
         </a>
         {tf && (
           <a href={`#${tf.id}`} class="action-link-secondary">Transpordimaksud vs teed ↓</a>
+        )}
+        {pm && (
+          <a href={`#${pm.id}`} class="action-link-secondary">Hankeseire (RHR) ↓</a>
         )}
         <a href="#tegevused" class="action-link-secondary">Tegevuste ülevaade ({actions.length}) ↓</a>
         <a href="#moodikud" class="action-link-secondary">Seiremõõdikud ({kpis.length}) ↓</a>
@@ -217,6 +221,84 @@ function kpiCellClass(header: string, idx: number): string {
             <div class="margin-block">
               <p class="margin-heading">{tf.marginHeading}</p>
               <div class="tf-margin-prose" set:html={renderMarkdown(tf.marginMarkdown)} />
+            </div>
+          </aside>
+        )}
+      </section>
+    </>
+  )}
+
+  {pm && pm.rows && pm.rows.length > 0 && (
+    <>
+      <hr class="rule" />
+      <section id={pm.id} class="tufte-grid" aria-labelledby="pm-heading">
+        <div class="tufte-main" style="max-width: 100%;">
+          <p class="kicker">Samm 3 · Fookusseire (RHR avaandmed)</p>
+          <h2 id="pm-heading" style="margin-top: 0; margin-bottom: 0.65rem;">{pm.heading}</h2>
+          {pm.intro && (
+            <p style="color: var(--ink-secondary); margin: 0 0 1rem; font-size: 0.98rem;" set:html={renderInline(pm.intro)} />
+          )}
+
+          <div class="figure-legend" style="margin-bottom: 0.85rem;">
+            <span><span class="dot dot-ok">●</span>Väärtuspõhine (kvaliteedi- või elukaarekriteerium)</span>
+            <span><span class="dot dot-alert">●</span>100% madalaim hind</span>
+          </div>
+
+          <div class="tf-list">
+            {pm.rows.map((r) => (
+              <div class="tf-row">
+                <div class="tf-head">
+                  <span class="tf-label">
+                    {r.label} <span class="step-count">({r.count})</span>
+                  </span>
+                  <span class="tf-val">
+                    <span style="color: var(--data-ok);"><strong>{r.vbDisplay}</strong></span>
+                    <span class="tf-share">väärtuspõhine · {r.poDisplay} hind</span>
+                  </span>
+                </div>
+                <div class="bar-track tf-track" aria-label={`${r.label}: ${r.vbDisplay} väärtuspõhine, ${r.poDisplay} madalaim hind`}>
+                  {r.vbPct > 0 && <div class="seg seg-ok" style={`width:${r.vbPct}%`} />}
+                  {r.poPct > 0 && <div class="seg seg-alert" style={`width:${r.poPct}%`} />}
+                </div>
+                {r.detail && (
+                  <div class="tf-detail" set:html={renderInline(r.detail)} />
+                )}
+              </div>
+            ))}
+          </div>
+
+          {pm.buyersRows && pm.buyersRows.length > 0 && (
+            <div style="margin-top: 1.75rem;">
+              <h3 style="margin: 0 0 0.6rem; font-size: 1.18rem;">{pm.buyersHeading}</h3>
+              <div class="table-wrap" style="margin: 0;">
+                <table>
+                  <thead>
+                    <tr>
+                      {pm.buyersHeaders.map((h, idx) => (
+                        <th style={idx > 0 ? 'text-align:right;' : undefined}>{h}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {pm.buyersRows.map((row) => (
+                      <tr>
+                        {row.map((cell, idx) => (
+                          <td class={idx > 0 ? 'num-col' : undefined} set:html={renderInline(cell)} />
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {pm.marginMarkdown && (
+          <aside class="tufte-margin" aria-label={pm.marginHeading}>
+            <div class="margin-block">
+              <p class="margin-heading">{pm.marginHeading}</p>
+              <div class="tf-margin-prose" set:html={renderMarkdown(pm.marginMarkdown)} />
             </div>
           </aside>
         )}
