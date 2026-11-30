@@ -1,5 +1,5 @@
 {
-  "syncedAtIso": "2026-11-30T07:00:04Z",
+  "syncedAtIso": "2026-11-30T07:21:47Z",
   "syncedAtDisplay": "30.11.2026",
   "basePath": "/huvikaitse",
   "site": {
@@ -10,7 +10,7 @@
     "homeLead": "Siia on koondatud Eesti Ehitusettevõtjate Liidu seisukohad ehitusvaldkonna majanduspoliitilistes, õigusloome ja töösuhete küsimustes. Ehitusettevõtjate ja tööandjate ühendusena koondame sektori kogemuse ning esindame liikmete ühiseid huve suhetes riigi, omavalitsuste, tellijate, teiste sektori esindusorganisatsioonide ja rahvusvaheliste partneritega.",
     "homePikkVaadeKicker": "Ühiskondlik kokkulepe · 09.06.2021",
     "homePikkVaadeTitle": "Ehituse pikk vaade 2035 — avalik seiretöölaud",
-    "homePikkVaadeBody": "",
+    "homePikkVaadeBody": "Vabariigi Valitsus ja 18 partnerit (linnad, ülikoolid ja erialaliidud) leppisid 2021. aastal kokku **seitse suurt sammu** ja 38 tegevust, eesmärgiga lahendada ehitussektori struktuursed probleemid. Nende tegevuste mõjuks on hinnatud **+404,5 mln eurot** ehk +1,59% SKP-st. Seiretöölaud võrdleb Kliimaministeeriumi 2026. aasta vaheülevaadet tegeliku edenemisega turul ning koondab 25 aastate lõikes jälgitavat tuummõõdikut.",
     "homePikkVaadeGdpNote": "Samm 2 (kontratsüklilised riigi investeeringud) moodustab 70,9% kogu kokkuleppe majandusmõjust.",
     "homeWorkgroupsMargin": "EEEL-i seisukohad kujunevad kolmes alalises töörühmas, mis koondavad ehitusettevõtete juhte ja valdkonna praktikuid. Katusraamistikuks on ühiskondlik kokkulepe [„Ehituse pikk vaade 2035“](/huvikaitse/teemad/ehituse-pikk-vaade-2035-kokkulepe-ja-seire/).",
     "homeTopicsMargin": "Liidu seisukohad lähtuvad avatud ja ettevõtlust toetava majanduskeskkonna, ausa konkurentsi ning kvaliteetse elukeskkonna põhimõttest — lahendused on suunatud kogu ühiskonna ja majanduse pikaajalisele kasule.",
@@ -25,7 +25,7 @@
     "topics": 16,
     "workgroups": 3,
     "analyses": 0,
-    "kpis": 24
+    "kpis": 25
   },
   "workgroups": [
     {
@@ -121,14 +121,14 @@
         "5. Töömaailmaga seotud kutsesüsteem ning tugev inseneri- ja kutseharidus",
         "6. Stabiilne renoveerimisturg ja realistlik rohepööre"
       ],
-      "updated": "2026-11-23",
+      "updated": "2026-11-30",
       "order": 99,
       "summary": "„Ehituse pikk vaade 2035“ on Vabariigi Valitsuse, kohalike omavalitsuste, ülikoolide ja ehitusvaldkonna liitude ühine ühiskondlik kokkulepe kvaliteetsema elukeskkonna ning kõrgema tootlikkuse saavutamiseks. Kokkuleppe tegelikku tulemuslikkust tuleb hinnata mõõ…",
       "keyPoints": [
         "„Ehituse pikk vaade 2035“ on Vabariigi Valitsuse, kohalike omavalitsuste, ülikoolide ja ehitusvaldkonna liitude ühine ühiskondlik kokkulepe kvaliteetsema elukeskkonna ning kõrgema tootlikkuse saavutamiseks. Kokkuleppe tegelikku tulemuslikkust tuleb hinnata mõõdetava mõju järgi ehitusturul, elukeskkonnas ja Eesti majanduses — võrdse vastutusega nii avalikule kui ka erasektorile."
       ],
       "redLines": [],
-      "markdown": "<div class=\"callout callout-tip\">\n<div class=\"callout-title\">Põhiseisukoht</div>\n\n„Ehituse pikk vaade 2035“ on Vabariigi Valitsuse, kohalike omavalitsuste, ülikoolide ja ehitusvaldkonna liitude ühine ühiskondlik kokkulepe kvaliteetsema elukeskkonna ning kõrgema tootlikkuse saavutamiseks. Kokkuleppe tegelikku tulemuslikkust tuleb hinnata mõõdetava mõju järgi ehitusturul, elukeskkonnas ja Eesti majanduses — võrdse vastutusega nii avalikule kui ka erasektorile.\n\n</div>\n\n## Põhimõtted ja lahendused\n\n- **Tulemust mõõdab reaalne muutus, mitte juhendite arv:** arengudokumendid, uuringud ja uued institutsioonid loovad väärtust alles siis, kui need lühendavad menetlusaegu, parandavad hangete ja projektide kvaliteeti, tõstavad tööviljakust ning suurendavad ausat konkurentsi.\n- **Fookus suurima ühiskondliku mõjuga sammudele:** kokkuleppe mõjuanalüüsi järgi annab ainuüksi pikaajaline ja kontratsükliline investeeringute kava (Tegevus 2.1) üle 70% kogu strateegia majandusmõjust (~287 mln €/a). Majandustsükleid tasandav avalik tellimispoliitika ja detailne valmisolekuplaan on sektori stabiilsuse võtmeküsimus.\n- **Ühtne riiklik kurss üle ministeeriumide:** kõik valdkondlikud reformid — sh planeerimis-, hanke-, keskkonna- ja kutsereformid — peavad olema kooskõlas valitsuse heakskiidetud kokkuleppe eesmärkidega ning toetama vaba ja ettevõtlust soosivat majanduskeskkonda.\n- **Ühine ja läbipaistev vastutus:** kokkuleppe elluviimine eeldab järjepidevat koostööd riigi, omavalitsuste, haridusasutuste ja ettevõtjate vahel — ka erasektoril ja erialaliitudel on selged ülesanded juhtimiskultuuri, täiendõppe, praktikavõimaluste ja tehnoloogilise arengu edendamisel.\n- **Andmepõhine ja regulaarne avalik seire:** strateegia elluviimist peab saatma läbipaistev, korduvate avalike mõõdikutega seiresüsteem (24 tuummõõdikut 7 suure sammu lõikes), mis annab kõigile osapooltele ühise ja võrreldava pildi edenemisest ning lahendamist vajavatest kitsaskohtadest.\n\n## Taust ja mõju\n\nVabariigi Valitsus kiitis „Ehituse pika vaate 2035“ heaks **27. aprillil 2021** ning **9. juunil 2021** allkirjastasid Tallinnas ühiskondliku kokkuleppe **18 osapoolt** (Vabariigi Valitsus, Tallinna ja Tartu linn, EEEL, erialaliidud ja ülikoolid). Kokkulepe hõlmab **7 suurt sammu** ja **38 tegevust**, mille koosmõjuks hinnati **+1,59% SKP-st (~404,5 mln €/a lisandväärtust)** ligikaudu 60 mln € rakenduskulu juures.\n\n2026. aasta jaanuari vaheülevaade näitab, et esimesed institutsionaalsed ja digitaalsed eeldused (nt MaRu käivitamine, e-ehituse arendused, esimesed alliansshanked ja täiendkoolitused) on loodud, kuid suurima mõjuga struktuursed sammud — kontratsükliline investeeringute kavandamine, väärtuspõhiste hangete läbimurre, solidaarvastutus, püsiv teadus- ja arendustegevuse tugi ning töömaailmaga seotud kutsesüsteemi tugevdamine — vajavad järjepidevat ja sisulist edasiviimist.\n\n### Seos EEEL-i valdkonnateemadega\n\n| Pika vaate suur samm | Seotud teemad | Peamine arenguvajadus |\n|---|---|---|\n| **Samm 1.** Kvaliteetne elukeskkond | [Planeeringud ja ehitusload](/huvikaitse/teemad/planeeringud-ja-ehitusload/), [Taskukohane eluase ja nõuded (sh varjumiskohad)](/huvikaitse/teemad/taskukohane-eluase-ja-nouded-sh-varjumiskohad/), [Tark tellija ja kvaliteetne projekt](/huvikaitse/teemad/tark-tellija-ja-kvaliteetne-projekt/) | Menetluste sisuline kiirenemine, ehitustehniliste nõuete proportsionaalsus ja toimiv seiresüsteem (`1.8`). |\n| **Samm 2.** Kontratsüklilised riigi investeeringud | [Pikk investeerimisvaade](/huvikaitse/teemad/pikk-investeerimisvaade/), [Kontratsüklilisus ja valmisolekuplaan](/huvikaitse/teemad/kontratsuklilisus-ja-valmisolekuplaan/), [Energiatõhusus, ringmajandus ja renoveerimissektor](/huvikaitse/teemad/energiatohusus-ringmajandus-ja-renoveerimissektor/) | Valitsusperioode ületav investeerimiskava, detailne valmisolekuplaan ja stabiilne renoveerimisrahastus. |\n| **Samm 3.** Avalik sektor targa tellijana | [Väärtuspõhised hanked](/huvikaitse/teemad/vaartuspohised-hanked/), [Hanketingimused ja konkurents](/huvikaitse/teemad/hanketingimused-ja-konkurents/), [Lepingud ja vastutus (ETÜ ja indekseerimine)](/huvikaitse/teemad/lepingud-ja-vastutus-etu-ja-indekseerimine/), [Tark tellija ja kvaliteetne projekt](/huvikaitse/teemad/tark-tellija-ja-kvaliteetne-projekt/), [Pea- ja alltöövõtja suhted](/huvikaitse/teemad/pea-ja-alltoovotja-suhted/), [Aus konkurents ja varimajanduse pidurdamine](/huvikaitse/teemad/aus-konkurents-ja-varimajanduse-pidurdamine/), [Maksud ja regulatsioonid (kaevandamise maksustamine)](/huvikaitse/teemad/maksud-ja-regulatsioonid-kaevandamise-maksustamine/) | Väärtuspõhiste hangete, ETÜ ja indekseerimise juurdumine praktikasse, toimiv solidaarvastutus ja KOV-ide targa tellija tugi. |\n| **Samm 4.** KOV ruumilise arengu kujundajana | [Planeeringud ja ehitusload](/huvikaitse/teemad/planeeringud-ja-ehitusload/), [Pikk investeerimisvaade](/huvikaitse/teemad/pikk-investeerimisvaade/), [Kontratsüklilisus ja valmisolekuplaan](/huvikaitse/teemad/kontratsuklilisus-ja-valmisolekuplaan/), [Taskukohane eluase ja nõuded (sh varjumiskohad)](/huvikaitse/teemad/taskukohane-eluase-ja-nouded-sh-varjumiskohad/) | Ajakohased ja siduvad üldplaneeringud, pikaajaline investeeringute kavandamine ning heade praktikate süsteemne levik. |\n| **Samm 5.** Ringmajanduse põhimõtted | [Energiatõhusus, ringmajandus ja renoveerimissektor](/huvikaitse/teemad/energiatohusus-ringmajandus-ja-renoveerimissektor/), [Maksud ja regulatsioonid (kaevandamise maksustamine)](/huvikaitse/teemad/maksud-ja-regulatsioonid-kaevandamise-maksustamine/) | Praktilised, teostatavad nõuded ja püsivad finantsmehhanismid projektipõhiste lahenduste asemel. |\n| **Samm 6.** Innovatsioon, tootlikkus ja kvaliteet | [Tark tellija ja kvaliteetne projekt](/huvikaitse/teemad/tark-tellija-ja-kvaliteetne-projekt/), [Planeeringud ja ehitusload](/huvikaitse/teemad/planeeringud-ja-ehitusload/), [Energiatõhusus, ringmajandus ja renoveerimissektor](/huvikaitse/teemad/energiatohusus-ringmajandus-ja-renoveerimissektor/), [Aus konkurents ja varimajanduse pidurdamine](/huvikaitse/teemad/aus-konkurents-ja-varimajanduse-pidurdamine/), [Haridus ja järelkasv](/huvikaitse/teemad/haridus-ja-jarelkasv/) | Püsiv valdkondlik TAI tugi, toodete ja korduskasutatavate materjalide sertifitseerimisvõimekus ning tehaselise ehituse skaleerimine. |\n| **Samm 7.** Koolitatud töötajad ja pädevus | [Haridus ja järelkasv](/huvikaitse/teemad/haridus-ja-jarelkasv/), [Pädevus ja kutsesüsteem](/huvikaitse/teemad/padevus-ja-kutsesusteem/), [Aus konkurents ja varimajanduse pidurdamine](/huvikaitse/teemad/aus-konkurents-ja-varimajanduse-pidurdamine/), [Pea- ja alltöövõtja suhted](/huvikaitse/teemad/pea-ja-alltoovotja-suhted/) | Tugev reaalharidus kutseõppes, sõltumatu ja töömaailmaga seotud kutsesüsteem (sh Eesti kvalifikatsiooniraamistiku 4. tase), juhtimiskultuuri ja praktika arendamine. |\n\n## Seotud raamistik ja partnerid\n\n- **Allkirjastajad ja partnerid (18 osapoolt):** Vabariigi Valitsus (KLIM, MKM, RAM, HTM, REM, KUM, JDM), Tallinna linn, Tartu linn, EEEL, EAL, ESTEL, EKEL, EEL, EETL, EPÜ, Puitmajaliit, Digitaalehituse klaster, TalTech, TTK, EKA, EMÜ, TLÜ; Ehitusvaldkonna arengukomisjon, MaRu, RKAS, ELVL.\n- **Alusdokumendid:** „Kokkulepe ehitusvaldkonna seitsme suure sammu astumiseks“ (09.06.2021), „Ehituse pikk vaade 2035“ lõpparuanne (v2, mai 2022), Ehitusvaldkonna arengukomisjoni vaheülevaade (20.01.2026).",
+      "markdown": "<div class=\"callout callout-tip\">\n<div class=\"callout-title\">Põhiseisukoht</div>\n\n„Ehituse pikk vaade 2035“ on Vabariigi Valitsuse, kohalike omavalitsuste, ülikoolide ja ehitusvaldkonna liitude ühine ühiskondlik kokkulepe kvaliteetsema elukeskkonna ning kõrgema tootlikkuse saavutamiseks. Kokkuleppe tegelikku tulemuslikkust tuleb hinnata mõõdetava mõju järgi ehitusturul, elukeskkonnas ja Eesti majanduses — võrdse vastutusega nii avalikule kui ka erasektorile.\n\n</div>\n\n## Põhimõtted ja lahendused\n\n- **Tulemust mõõdab reaalne muutus, mitte juhendite arv:** arengudokumendid, uuringud ja uued institutsioonid loovad väärtust alles siis, kui need lühendavad menetlusaegu, parandavad hangete ja projektide kvaliteeti, tõstavad tööviljakust ning suurendavad ausat konkurentsi.\n- **Fookus suurima ühiskondliku mõjuga sammudele:** kokkuleppe mõjuanalüüsi järgi annab ainuüksi pikaajaline ja kontratsükliline investeeringute kava (Tegevus 2.1) üle 70% kogu strateegia majandusmõjust (~287 mln €/a). Majandustsükleid tasandav avalik tellimispoliitika ja detailne valmisolekuplaan on sektori stabiilsuse võtmeküsimus.\n- **Ühtne riiklik kurss üle ministeeriumide:** kõik valdkondlikud reformid — sh planeerimis-, hanke-, keskkonna- ja kutsereformid — peavad olema kooskõlas valitsuse heakskiidetud kokkuleppe eesmärkidega ning toetama vaba ja ettevõtlust soosivat majanduskeskkonda.\n- **Ühine ja läbipaistev vastutus:** kokkuleppe elluviimine eeldab järjepidevat koostööd riigi, omavalitsuste, haridusasutuste ja ettevõtjate vahel — ka erasektoril ja erialaliitudel on selged ülesanded juhtimiskultuuri, täiendõppe, praktikavõimaluste ja tehnoloogilise arengu edendamisel.\n- **Andmepõhine ja regulaarne avalik seire:** strateegia elluviimist peab saatma läbipaistev, korduvate avalike mõõdikutega seiresüsteem (25 tuummõõdikut 7 suure sammu lõikes, sh transpordimaksude ja teehoiu rahastuse võrdlus), mis annab kõigile osapooltele ühise ja võrreldava pildi edenemisest ning lahendamist vajavatest kitsaskohtadest.\n\n## Taust ja mõju\n\nVabariigi Valitsus kiitis „Ehituse pika vaate 2035“ heaks **27. aprillil 2021** ning **9. juunil 2021** allkirjastasid Tallinnas ühiskondliku kokkuleppe **18 osapoolt** (Vabariigi Valitsus, Tallinna ja Tartu linn, EEEL, erialaliidud ja ülikoolid). Kokkulepe hõlmab **7 suurt sammu** ja **38 tegevust**, mille koosmõjuks hinnati **+1,59% SKP-st (~404,5 mln €/a lisandväärtust)** ligikaudu 60 mln € rakenduskulu juures.\n\n2026. aasta jaanuari vaheülevaade näitab, et esimesed institutsionaalsed ja digitaalsed eeldused (nt MaRu käivitamine, e-ehituse arendused, esimesed alliansshanked ja täiendkoolitused) on loodud, kuid suurima mõjuga struktuursed sammud — kontratsükliline investeeringute kavandamine, väärtuspõhiste hangete läbimurre, solidaarvastutus, püsiv teadus- ja arendustegevuse tugi ning töömaailmaga seotud kutsesüsteemi tugevdamine — vajavad järjepidevat ja sisulist edasiviimist.\n\n### Seos EEEL-i valdkonnateemadega\n\n| Pika vaate suur samm | Seotud teemad | Peamine arenguvajadus |\n|---|---|---|\n| **Samm 1.** Kvaliteetne elukeskkond | [Planeeringud ja ehitusload](/huvikaitse/teemad/planeeringud-ja-ehitusload/), [Taskukohane eluase ja nõuded (sh varjumiskohad)](/huvikaitse/teemad/taskukohane-eluase-ja-nouded-sh-varjumiskohad/), [Tark tellija ja kvaliteetne projekt](/huvikaitse/teemad/tark-tellija-ja-kvaliteetne-projekt/) | Menetluste sisuline kiirenemine, ehitustehniliste nõuete proportsionaalsus ja toimiv seiresüsteem (`1.8`). |\n| **Samm 2.** Kontratsüklilised riigi investeeringud | [Pikk investeerimisvaade](/huvikaitse/teemad/pikk-investeerimisvaade/), [Kontratsüklilisus ja valmisolekuplaan](/huvikaitse/teemad/kontratsuklilisus-ja-valmisolekuplaan/), [Energiatõhusus, ringmajandus ja renoveerimissektor](/huvikaitse/teemad/energiatohusus-ringmajandus-ja-renoveerimissektor/) | Valitsusperioode ületav investeerimiskava, detailne valmisolekuplaan ja stabiilne renoveerimisrahastus. |\n| **Samm 3.** Avalik sektor targa tellijana | [Väärtuspõhised hanked](/huvikaitse/teemad/vaartuspohised-hanked/), [Hanketingimused ja konkurents](/huvikaitse/teemad/hanketingimused-ja-konkurents/), [Lepingud ja vastutus (ETÜ ja indekseerimine)](/huvikaitse/teemad/lepingud-ja-vastutus-etu-ja-indekseerimine/), [Tark tellija ja kvaliteetne projekt](/huvikaitse/teemad/tark-tellija-ja-kvaliteetne-projekt/), [Pea- ja alltöövõtja suhted](/huvikaitse/teemad/pea-ja-alltoovotja-suhted/), [Aus konkurents ja varimajanduse pidurdamine](/huvikaitse/teemad/aus-konkurents-ja-varimajanduse-pidurdamine/), [Maksud ja regulatsioonid (kaevandamise maksustamine)](/huvikaitse/teemad/maksud-ja-regulatsioonid-kaevandamise-maksustamine/) | Väärtuspõhiste hangete, ETÜ ja indekseerimise juurdumine praktikasse, toimiv solidaarvastutus ja KOV-ide targa tellija tugi. |\n| **Samm 4.** KOV ruumilise arengu kujundajana | [Planeeringud ja ehitusload](/huvikaitse/teemad/planeeringud-ja-ehitusload/), [Pikk investeerimisvaade](/huvikaitse/teemad/pikk-investeerimisvaade/), [Kontratsüklilisus ja valmisolekuplaan](/huvikaitse/teemad/kontratsuklilisus-ja-valmisolekuplaan/), [Taskukohane eluase ja nõuded (sh varjumiskohad)](/huvikaitse/teemad/taskukohane-eluase-ja-nouded-sh-varjumiskohad/) | Ajakohased ja siduvad üldplaneeringud, pikaajaline investeeringute kavandamine ning heade praktikate süsteemne levik. |\n| **Samm 5.** Ringmajanduse põhimõtted | [Energiatõhusus, ringmajandus ja renoveerimissektor](/huvikaitse/teemad/energiatohusus-ringmajandus-ja-renoveerimissektor/), [Maksud ja regulatsioonid (kaevandamise maksustamine)](/huvikaitse/teemad/maksud-ja-regulatsioonid-kaevandamise-maksustamine/) | Praktilised, teostatavad nõuded ja püsivad finantsmehhanismid projektipõhiste lahenduste asemel. |\n| **Samm 6.** Innovatsioon, tootlikkus ja kvaliteet | [Tark tellija ja kvaliteetne projekt](/huvikaitse/teemad/tark-tellija-ja-kvaliteetne-projekt/), [Planeeringud ja ehitusload](/huvikaitse/teemad/planeeringud-ja-ehitusload/), [Energiatõhusus, ringmajandus ja renoveerimissektor](/huvikaitse/teemad/energiatohusus-ringmajandus-ja-renoveerimissektor/), [Aus konkurents ja varimajanduse pidurdamine](/huvikaitse/teemad/aus-konkurents-ja-varimajanduse-pidurdamine/), [Haridus ja järelkasv](/huvikaitse/teemad/haridus-ja-jarelkasv/) | Püsiv valdkondlik TAI tugi, toodete ja korduskasutatavate materjalide sertifitseerimisvõimekus ning tehaselise ehituse skaleerimine. |\n| **Samm 7.** Koolitatud töötajad ja pädevus | [Haridus ja järelkasv](/huvikaitse/teemad/haridus-ja-jarelkasv/), [Pädevus ja kutsesüsteem](/huvikaitse/teemad/padevus-ja-kutsesusteem/), [Aus konkurents ja varimajanduse pidurdamine](/huvikaitse/teemad/aus-konkurents-ja-varimajanduse-pidurdamine/), [Pea- ja alltöövõtja suhted](/huvikaitse/teemad/pea-ja-alltoovotja-suhted/) | Tugev reaalharidus kutseõppes, sõltumatu ja töömaailmaga seotud kutsesüsteem (sh Eesti kvalifikatsiooniraamistiku 4. tase), juhtimiskultuuri ja praktika arendamine. |\n\n## Seotud raamistik ja partnerid\n\n- **Allkirjastajad ja partnerid (18 osapoolt):** Vabariigi Valitsus (KLIM, MKM, RAM, HTM, REM, KUM, JDM), Tallinna linn, Tartu linn, EEEL, EAL, ESTEL, EKEL, EEL, EETL, EPÜ, Puitmajaliit, Digitaalehituse klaster, TalTech, TTK, EKA, EMÜ, TLÜ; Ehitusvaldkonna arengukomisjon, MaRu, RKAS, ELVL.\n- **Alusdokumendid:** „Kokkulepe ehitusvaldkonna seitsme suure sammu astumiseks“ (09.06.2021), „Ehituse pikk vaade 2035“ lõpparuanne (v2, mai 2022), Ehitusvaldkonna arengukomisjoni vaheülevaade (20.01.2026).",
       "backlinks": [
         {
           "title": "Aus konkurents ja varimajanduse pidurdamine",
@@ -436,14 +436,14 @@
       "riigikoguPillars": [
         "1. Pikk investeerimisvaade ja kontratsükliline tellimispoliitika"
       ],
-      "updated": "2026-11-23",
+      "updated": "2026-11-30",
       "order": 99,
       "summary": "Kvaliteetse taristu ja avalike hoonete säilimiseks ning ehitusturu stabiilsuse tagamiseks vajab Eesti valitsusperioode ületavat, püsirahastusega kaetud riiklikku investeeringute ja hangete kava.",
       "keyPoints": [
         "Kvaliteetse taristu ja avalike hoonete säilimiseks ning ehitusturu stabiilsuse tagamiseks vajab Eesti valitsusperioode ületavat, püsirahastusega kaetud riiklikku investeeringute ja hangete kava."
       ],
       "redLines": [],
-      "markdown": "<div class=\"callout callout-tip\">\n<div class=\"callout-title\">Põhiseisukoht</div>\n\nKvaliteetse taristu ja avalike hoonete säilimiseks ning ehitusturu stabiilsuse tagamiseks vajab Eesti valitsusperioode ületavat, püsirahastusega kaetud riiklikku investeeringute ja hangete kava.\n\n</div>\n\n## Põhimõtted ja lahendused\n\n- **Valimistsüklitest sõltumatu planeerimine:** taristu- ja hoonete investeeringud peavad tuginema vähemalt 10-aastasele strateegilisele vaatele, mitte üksikutele aastaeelarvelistele otsustele.\n- **Püsirahastus remondivõla peatamiseks:** teehoiu ja avalike hoonete korrashoiu rahastus peab vastama tegelikule elukaare vajadusele, et vältida edasilükkamisest tekkivat kordades suuremat tulevikukulu maksumaksjale.\n- **Läbipaistev avalik hankeplaan:** varakult avalikustatud ja usaldusväärne riiklik hankeplaan võimaldab ettevõtjatel teha pikaajalisi investeeringuid tehnoloogiasse, tootlikkusse ja tööjõu arendamisse, mis hoiab ehitushinnad mõistlikuna ja kvaliteedi kõrgena.\n- **Targa finantsjuhtimise mitmekesisus:** strateegiliste objektide rajamisel tuleb vajadusel kasutada ka hästi läbimõeldud avaliku ja erasektori koostöömudeleid (PPP) koos selge ja läbipaistva tasuvusanalüüsiga.\n\n## Taust ja mõju\n\nEhitus- ja taristuprojektide ettevalmistamine ning teostamine kestab aastaid, mistõttu tekitab lühiajaline ja hüplik investeerimispoliitika turul kordamööda ülekuumenemist ja järske langusi. Stabiilne ja ettevaatav investeerimisraamistik on vaba ja ettevõtlust toetava majanduskeskkonna alus: see soodustab innovatsiooni, vähendab projektiriske ning tagab ühiskonnale parema elukeskkonna sama ressursi eest.\n\n## Seotud raamistik ja partnerid\n\n- **Partnerid / osapooled:** Taristuehituse Liit, RKAS, Transpordiamet, Rahandusministeerium, Kliimaministeerium\n- **Õigusaktid / raamistik:** Riigieelarve strateegia, riigiteede teehoiukava, riiklik hankeplaan\n- **Ehituse pikk vaade 2035:** [Ehituse pikk vaade 2035 (kokkulepe ja seire)](/huvikaitse/teemad/ehituse-pikk-vaade-2035-kokkulepe-ja-seire/) — Eesmärk 2 (tegevused 2.1, 2.2), Eesmärk 3 (3.8 PPP) ja Eesmärk 4 (4.1, 4.2)",
+      "markdown": "<div class=\"callout callout-tip\">\n<div class=\"callout-title\">Põhiseisukoht</div>\n\nKvaliteetse taristu ja avalike hoonete säilimiseks ning ehitusturu stabiilsuse tagamiseks vajab Eesti valitsusperioode ületavat, püsirahastusega kaetud riiklikku investeeringute ja hangete kava.\n\n</div>\n\n## Põhimõtted ja lahendused\n\n- **Valimistsüklitest sõltumatu planeerimine:** taristu- ja hoonete investeeringud peavad tuginema vähemalt 10-aastasele strateegilisele vaatele, mitte üksikutele aastaeelarvelistele otsustele.\n- **Püsirahastus remondivõla peatamiseks:** teehoiu ja avalike hoonete korrashoiu rahastus peab vastama tegelikule elukaare vajadusele, et vältida edasilükkamisest tekkivat kordades suuremat tulevikukulu maksumaksjale.\n- **Läbipaistev seos transpordimaksude ja taristurahastuse vahel:** igal aastal avalikustatav võrdlus riigieelarvesse kogutava transpordiga seotud maksutulu (kütuseaktsiis, mootorsõidukimaks, registreerimis-, teekasutus- ja raskeveokimaks) ning riigi- ja kohalikesse teedesse suunatud omavahendite vahel tugevdab maksusüsteemi usaldusväärsust ja loob aluse teedevõrgu säilitamisvajaduse püsivaks katmiseks (vt seirevaadet [„Ehituse pikk vaade 2035“ töölaual](/huvikaitse/pikk-vaade-2035/)).\n- **Läbipaistev avalik hankeplaan:** varakult avalikustatud ja usaldusväärne riiklik hankeplaan võimaldab ettevõtjatel teha pikaajalisi investeeringuid tehnoloogiasse, tootlikkusse ja tööjõu arendamisse, mis hoiab ehitushinnad mõistlikuna ja kvaliteedi kõrgena.\n- **Targa finantsjuhtimise mitmekesisus:** strateegiliste objektide rajamisel tuleb vajadusel kasutada ka hästi läbimõeldud avaliku ja erasektori koostöömudeleid (PPP) koos selge ja läbipaistva tasuvusanalüüsiga.\n\n## Taust ja mõju\n\nEhitus- ja taristuprojektide ettevalmistamine ning teostamine kestab aastaid, mistõttu tekitab lühiajaline ja hüplik investeerimispoliitika turul kordamööda ülekuumenemist ja järske langusi. Stabiilne ja ettevaatav investeerimisraamistik on vaba ja ettevõtlust toetava majanduskeskkonna alus: see soodustab innovatsiooni, vähendab projektiriske ning tagab ühiskonnale parema elukeskkonna sama ressursi eest.\n\n## Seotud raamistik ja partnerid\n\n- **Partnerid / osapooled:** Taristuehituse Liit, RKAS, Transpordiamet, Rahandusministeerium, Kliimaministeerium\n- **Õigusaktid / raamistik:** Riigieelarve strateegia, riigiteede teehoiukava, riiklik hankeplaan\n- **Ehituse pikk vaade 2035:** [Ehituse pikk vaade 2035 (kokkulepe ja seire)](/huvikaitse/teemad/ehituse-pikk-vaade-2035-kokkulepe-ja-seire/) — Eesmärk 2 (tegevused 2.1, 2.2), Eesmärk 3 (3.8 PPP) ja Eesmärk 4 (4.1, 4.2)",
       "backlinks": [
         {
           "title": "Ehituse pikk vaade 2035 (kokkulepe ja seire)",
@@ -962,6 +962,69 @@
         }
       }
     ],
+    "transportFunding": {
+      "id": "transpordimaksud",
+      "heading": "Transpordiga seotud maksutulu ja teede rahastamine",
+      "intro": "Teise suure sammu (riigi pikaajalised ja kontratsüklilised investeeringud) üks keskseid küsimusi on riigiteede ja kohalike teede püsirahastus. Võrdlus kõrvutab riigieelarvesse kogutud transpordiga seotud makse ja tasusid (EMTA 2025. a tegelik laekumine) 2026. a teehoiu rahastuse ja Transpordiameti säilitamisvajadusega (2026–2029).",
+      "rows": [
+        {
+          "label": "Transpordiga seotud maksutulu kokku (2025)",
+          "amountDisplay": "737,4",
+          "amount": 737.4,
+          "shareDisplay": "100%",
+          "detail": "Kütuseaktsiis 556,0 · Mootorsõidukimaks 87,1 · Registreerimistasu 64,2 · Teekasutustasu 25,5 · Raskeveokimaks 4,6 M€",
+          "kind": "alus",
+          "parts": [],
+          "totalPct": 100.0,
+          "part1Pct": 100.0,
+          "part2Pct": 0.0
+        },
+        {
+          "label": "Riigiteede teehoiukava kokku (2026)",
+          "amountDisplay": "281,4",
+          "amount": 281.4,
+          "shareDisplay": "38,2%",
+          "detail": "Eesti maksutulust **192,9 M€** (26,2%) + EL välisvahendid **88,5 M€** (12,0%)",
+          "kind": "jagatud",
+          "parts": [
+            192.9,
+            88.5
+          ],
+          "totalPct": 38.16,
+          "part1Pct": 26.16,
+          "part2Pct": 12.0
+        },
+        {
+          "label": "Riigi omavahendid teedesse kokku (2026)",
+          "amountDisplay": "222,2",
+          "amount": 222.2,
+          "shareDisplay": "30,1%",
+          "detail": "Riigiteed 192,9 M€ + KOV kohalike teede toetusfond 29,3 M€",
+          "kind": "omavahend",
+          "parts": [],
+          "totalPct": 30.13,
+          "part1Pct": 30.13,
+          "part2Pct": 0.0
+        },
+        {
+          "label": "Riigiteede säilitamise vajadus vs kava (2026–2029 keskm.)",
+          "amountDisplay": "217,5",
+          "amount": 217.5,
+          "shareDisplay": "29,5%",
+          "detail": "Kavandatud **137,1 M€/a** · aastane säilitamise puudujääk **−80,4 M€/a**",
+          "kind": "puudujaak",
+          "parts": [
+            137.1,
+            80.4
+          ],
+          "totalPct": 29.5,
+          "part1Pct": 18.59,
+          "part2Pct": 10.9
+        }
+      ],
+      "marginHeading": "Metoodika ja allikad",
+      "marginMarkdown": "- **Maksutulu (2025 tegelik laekumine, EMTA / RM):** kütuseaktsiis 556,0 M€, mootorsõidukimaks 87,1 M€, sõiduki registreerimistasu 64,2 M€, veoautode teekasutustasu 25,5 M€ ja raskeveokimaks 4,6 M€ (kokku 737,4 M€).\n- **Teede rahastus (TRAM teehoiukava 2026–2029 ja RM riigieelarve):** 2025. a riigiteede baaseelarve oli 167,5 M€ (lisaeelarvest +12 M€) ning KOV kohalike teede toetusfond 29,3 M€ (samal tasemel ka 2026. a). 2026. a riigiteede kava on 281,4 M€, millest 192,9 M€ tuleb Eesti maksutulust ja 88,5 M€ välisvahenditest.\n- **Taust ja põhimõte:** varasem Teeseaduse § 16 sidus vähemalt 75% kütuseaktsiisist teehoiuga. Läbipaistev iga-aastane võrdlus maksutulu, omavahendite ja säilitamisvajaduse vahel loob aluse remondivõla peatamiseks (vt [Pikk investeerimisvaade](/huvikaitse/teemad/pikk-investeerimisvaade/))."
+    },
     "actions": [
       {
         "goalNum": 1,
@@ -1778,7 +1841,7 @@
         "name": "**Pikaajalise teehoiu ja avalike hoonete rahastuslünk** (tegelik eelarve vs vajadus, mln €/a)",
         "step": "Samm 2 (`2.2`)",
         "stepCode": "Samm 2",
-        "baseline": "*fikseerida 2026*",
+        "baseline": "Riigiteede säilitamine 2026–29: vajadus 217,5 vs kava 137,1 M€/a (lünk −80,4 M€/a)",
         "target": "**Rahastuslünk → 0; ≥10 a siduv kava**",
         "source": "TRAM / RAM / RKAS / ESTEL",
         "frequency": "1× aastas",
@@ -1786,12 +1849,12 @@
           "**7**",
           "**Pikaajalise teehoiu ja avalike hoonete rahastuslünk** (tegelik eelarve vs vajadus, mln €/a)",
           "**Samm 2 (`2.2`)**",
-          "*fikseerida 2026*",
+          "Riigiteede säilitamine 2026–29: vajadus 217,5 vs kava 137,1 M€/a (lünk −80,4 M€/a)",
           "**Rahastuslünk → 0; ≥10 a siduv kava**",
           "TRAM / RAM / RKAS / ESTEL",
           "1× aastas"
         ],
-        "searchText": "**7** **pikaajalise teehoiu ja avalike hoonete rahastuslünk** (tegelik eelarve vs vajadus, mln €/a) **samm 2 (`2.2`)** *fikseerida 2026* **rahastuslünk → 0; ≥10 a siduv kava** tram / ram / rkas / estel 1× aastas"
+        "searchText": "**7** **pikaajalise teehoiu ja avalike hoonete rahastuslünk** (tegelik eelarve vs vajadus, mln €/a) **samm 2 (`2.2`)** riigiteede säilitamine 2026–29: vajadus 217,5 vs kava 137,1 m€/a (lünk −80,4 m€/a) **rahastuslünk → 0; ≥10 a siduv kava** tram / ram / rkas / estel 1× aastas"
       },
       {
         "id": "8",
@@ -2132,9 +2195,29 @@
           "1× aastas"
         ],
         "searchText": "**24** **ehituserialade praktikakohtade pakkumine ja praktikantide arv ettevõtetes** (tk/a + ettevõtete hinnang takistustele) **samm 7 (`7.6`)** *fikseerida 2026* **kasv +30%; motivatsioonimeede (maksusoodustus) rakendatud** htm / kutse- ja kõrgkoolid / eeel küsitlus 1× aastas"
+      },
+      {
+        "id": "25",
+        "name": "**Transpordiga seotud maksutulu vs riigi omavahenditest suunatud teehoiu rahastus** (mln €/a ja % kogutud transpordimaksudest; sh KOV teede toetusfond)",
+        "step": "Samm 2 (`2.2`)",
+        "stepCode": "Samm 2",
+        "baseline": "2025 maksud 737,4 M€ vs 2026 riigiteed 192,9 M€ (26,2%) + KOV 29,3 M€ (kokku 30,1%)",
+        "target": "**Iga-aastane avalik võrdlus; säilitamisvajadus (217,5 M€/a) püsivalt kaetud**",
+        "source": "EMTA / RM / Transpordiamet (THK)",
+        "frequency": "1× aastas",
+        "cells": [
+          "**25**",
+          "**Transpordiga seotud maksutulu vs riigi omavahenditest suunatud teehoiu rahastus** (mln €/a ja % kogutud transpordimaksudest; sh KOV teede toetusfond)",
+          "**Samm 2 (`2.2`)**",
+          "2025 maksud 737,4 M€ vs 2026 riigiteed 192,9 M€ (26,2%) + KOV 29,3 M€ (kokku 30,1%)",
+          "**Iga-aastane avalik võrdlus; säilitamisvajadus (217,5 M€/a) püsivalt kaetud**",
+          "EMTA / RM / Transpordiamet (THK)",
+          "1× aastas"
+        ],
+        "searchText": "**25** **transpordiga seotud maksutulu vs riigi omavahenditest suunatud teehoiu rahastus** (mln €/a ja % kogutud transpordimaksudest; sh kov teede toetusfond) **samm 2 (`2.2`)** 2025 maksud 737,4 m€ vs 2026 riigiteed 192,9 m€ (26,2%) + kov 29,3 m€ (kokku 30,1%) **iga-aastane avalik võrdlus; säilitamisvajadus (217,5 m€/a) püsivalt kaetud** emta / rm / transpordiamet (thk) 1× aastas"
       }
     ],
     "extraSections": [],
-    "updated": "2026-11-27"
+    "updated": "2026-11-30"
   }
 }

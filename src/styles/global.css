@@ -784,6 +784,65 @@ tbody tr:last-child td {
 .seg-mid { background: var(--data-mid); }
 .seg-warn { background: var(--data-warn); }
 .seg-alert { background: var(--data-alert); }
+.seg-base { background: #444440; }
+.seg-eu { background: #9eb3c6; }
+
+/* Transport tax vs road funding Tufte proportion bars */
+.tf-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--ink);
+}
+.tf-row {
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.tf-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.4rem;
+}
+.tf-label {
+  font-family: var(--font-serif);
+  font-size: 1.04rem;
+  color: var(--ink);
+}
+.tf-val {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.tf-share {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  margin-left: 0.35rem;
+}
+.tf-track {
+  height: 9px;
+  margin-bottom: 0.35rem;
+}
+.tf-detail {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+.tf-margin-prose ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+.tf-margin-prose li {
+  margin-bottom: 0.55rem;
+}
+.tf-margin-prose li:last-child {
+  margin-bottom: 0;
+}
 
 .bar-num {
   font-family: var(--font-mono);

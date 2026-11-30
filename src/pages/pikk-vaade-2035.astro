@@ -6,6 +6,7 @@ import { renderInline, renderMarkdown } from '../lib/markdown';
 const base = data.basePath || '/huvikaitse';
 const pv = data.pikkVaade || {};
 const steps = pv.steps || [];
+const tf = pv.transportFunding || null;
 const actions = pv.actions || [];
 const kpis = pv.kpis || [];
 const kpiCards = pv.kpiCards || [];
@@ -55,6 +56,9 @@ function kpiCellClass(header: string, idx: number): string {
         <a href={`${base}/teemad/ehituse-pikk-vaade-2035-kokkulepe-ja-seire/`} class="action-link">
           Loe kokkuleppe põhimõtteid →
         </a>
+        {tf && (
+          <a href={`#${tf.id}`} class="action-link-secondary">Transpordimaksud vs teed ↓</a>
+        )}
         <a href="#tegevused" class="action-link-secondary">Tegevuste ülevaade ({actions.length}) ↓</a>
         <a href="#moodikud" class="action-link-secondary">Seiremõõdikud ({kpis.length}) ↓</a>
         {extraSections.map((sec) => (
@@ -150,6 +154,75 @@ function kpiCellClass(header: string, idx: number): string {
       );
     })}
   </section>
+
+  {tf && tf.rows && tf.rows.length > 0 && (
+    <>
+      <hr class="rule" />
+      <section id={tf.id} class="tufte-grid" aria-labelledby="tf-heading">
+        <div class="tufte-main" style="max-width: 100%;">
+          <p class="kicker">Samm 2 · Fookusseire</p>
+          <h2 id="tf-heading" style="margin-top: 0; margin-bottom: 0.65rem;">{tf.heading}</h2>
+          {tf.intro && (
+            <p style="color: var(--ink-secondary); margin: 0 0 1rem; font-size: 0.98rem;" set:html={renderInline(tf.intro)} />
+          )}
+
+          <div class="figure-legend" style="margin-bottom: 0.85rem;">
+            <span><span class="dot" style="color:#444440;">●</span>Maksutulu (alus)</span>
+            <span><span class="dot dot-mid">●</span>Eesti maksutulust</span>
+            <span><span class="dot" style="color:#9eb3c6;">●</span>EL välisvahendid</span>
+            <span><span class="dot dot-ok">●</span>Säilitamise kava</span>
+            <span><span class="dot dot-alert">●</span>Aastane puudujääk</span>
+          </div>
+
+          <div class="tf-list">
+            {tf.rows.map((r) => (
+              <div class="tf-row">
+                <div class="tf-head">
+                  <span class="tf-label">{r.label}</span>
+                  <span class="tf-val">
+                    <strong>{r.amountDisplay} M€</strong>
+                    {r.shareDisplay && <span class="tf-share">({r.shareDisplay})</span>}
+                  </span>
+                </div>
+                <div class="bar-track tf-track" aria-label={`${r.label}: ${r.amountDisplay} M€ (${r.shareDisplay})`}>
+                  {r.kind === 'alus' && (
+                    <div class="seg seg-base" style={`width:${r.totalPct}%`} />
+                  )}
+                  {r.kind === 'omavahend' && (
+                    <div class="seg seg-mid" style={`width:${r.totalPct}%`} />
+                  )}
+                  {r.kind === 'jagatud' && (
+                    <>
+                      <div class="seg seg-mid" style={`width:${r.part1Pct}%`} />
+                      <div class="seg seg-eu" style={`width:${r.part2Pct}%`} />
+                    </>
+                  )}
+                  {r.kind === 'puudujaak' && (
+                    <>
+                      <div class="seg seg-ok" style={`width:${r.part1Pct}%`} />
+                      <div class="seg seg-alert" style={`width:${r.part2Pct}%`} />
+                    </>
+                  )}
+                </div>
+                {r.detail && (
+                  <div class="tf-detail" set:html={renderInline(r.detail)} />
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {tf.marginMarkdown && (
+          <aside class="tufte-margin" aria-label={tf.marginHeading}>
+            <div class="margin-block">
+              <p class="margin-heading">{tf.marginHeading}</p>
+              <div class="tf-margin-prose" set:html={renderMarkdown(tf.marginMarkdown)} />
+            </div>
+          </aside>
+        )}
+      </section>
+    </>
+  )}
 
   <!-- Full-width Booktabs Actions Matrix -->
   <section id="tegevused" style="margin-top: 3rem;">

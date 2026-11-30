@@ -255,7 +255,7 @@ def parse_site_config(meta: dict, body_resolved: str) -> dict:
         "homePikkVaadeTitle": str(
             meta.get("pikk_vaade_pealkiri") or "Ehituse pikk vaade 2035 — avalik seiretöölaud"
         ),
-        "homePikkVaadeBody": sections.get("pikk-vaade-2035-plokk", ""),
+        "homePikkVaadeBody": sections.get("pikk-vaade-2035-plokk") or sections.get("pikk-vaade-2035", ""),
         "homePikkVaadeGdpNote": str(
             meta.get("pikk_vaade_skp_markus")
             or "Samm 2 (kontratsüklilised riigi investeeringud) moodustab 70,9% kogu kokkuleppe majandusmõjust."
@@ -287,6 +287,7 @@ def parse_pikk_vaade_dashboard(meta: dict, body_resolved: str) -> dict:
     kpi_headers = []
     kpis = []
     kpis_intro = ""
+    transport_funding = None
     extra_sections = []
 
     color_map = {
@@ -340,6 +341,62 @@ def parse_pikk_vaade_dashboard(meta: dict, body_resolved: str) -> dict:
                         "gdpShare": r[3].replace("**", ""),
                         "klimRaw": r[4],
                     })
+            continue
+
+        if "transpordiga" in h_slug or "maksutulu" in h_slug:
+            # Split optional ### margin subsection (e.g. ### Metoodika ja allikad)
+            m_sub = re.search(r"^###\s+(.+?)\s*$", content, flags=re.M)
+            main_part = content[: m_sub.start()].strip() if m_sub else content
+            margin_heading = m_sub.group(1).strip() if m_sub else "Metoodika ja allikad"
+            margin_md = content[m_sub.end() :].strip() if m_sub else ""
+            intro, _, rows = extract_first_table_and_intro(main_part)
+
+            def parse_num(s: str) -> float:
+                s_clean = re.sub(r"[^0-9,.-]", "", s).replace(",", ".")
+                try:
+                    return float(s_clean)
+                except ValueError:
+                    return 0.0
+
+            tf_rows = []
+            for r in rows:
+                if len(r) < 3:
+                    continue
+                val = parse_num(r[1])
+                type_raw = (r[4] if len(r) > 4 else "alus").strip()
+                kind = type_raw.split(":", 1)[0].strip().lower()
+                parts = []
+                if ":" in type_raw:
+                    for p in type_raw.split(":", 1)[1].split("+"):
+                        parts.append(parse_num(p))
+                tf_rows.append({
+                    "label": r[0].replace("**", "").strip(),
+                    "amountDisplay": r[1].replace("**", "").strip(),
+                    "amount": val,
+                    "shareDisplay": r[2].replace("**", "").strip(),
+                    "detail": r[3].strip() if len(r) > 3 else "",
+                    "kind": kind,
+                    "parts": parts,
+                })
+
+            max_val = max((x["amount"] for x in tf_rows), default=1.0) or 1.0
+            for x in tf_rows:
+                x["totalPct"] = round((x["amount"] / max_val) * 100.0, 2)
+                if len(x["parts"]) == 2:
+                    x["part1Pct"] = round((x["parts"][0] / max_val) * 100.0, 2)
+                    x["part2Pct"] = round((x["parts"][1] / max_val) * 100.0, 2)
+                else:
+                    x["part1Pct"] = x["totalPct"]
+                    x["part2Pct"] = 0.0
+
+            transport_funding = {
+                "id": "transpordimaksud",
+                "heading": heading,
+                "intro": intro,
+                "rows": tf_rows,
+                "marginHeading": margin_heading,
+                "marginMarkdown": convert_callouts_to_html(margin_md),
+            }
             continue
 
         if "tegevuste" in h_slug:
@@ -525,6 +582,7 @@ def parse_pikk_vaade_dashboard(meta: dict, body_resolved: str) -> dict:
         "kpisIntro": kpis_intro,
         "kpiHeaders": kpi_headers,
         "steps": steps_summary,
+        "transportFunding": transport_funding,
         "actions": actions,
         "kpis": kpis,
         "extraSections": extra_sections,
