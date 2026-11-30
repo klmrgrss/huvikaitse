@@ -1,0 +1,342 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import data from '../data/knowledge.json';
+import { renderInline, renderMarkdown } from '../lib/markdown';
+
+const base = data.basePath || '/huvikaitse';
+const pv = data.pikkVaade || {};
+const pm = pv.procurementMonitor || null;
+const rows = pm?.rows || [];
+const trendPts = pm?.trendPoints || [];
+const trendHeaders = pm?.trendHeaders || [];
+const trendRows = pm?.trendRows || [];
+const buyersHeaders = pm?.buyersHeaders || [];
+const buyersRows = pm?.buyersRows || [];
+
+// Key headline metrics from the current-year RHR rows
+const row45 = rows[0] || null;
+const row45_1m = rows[1] || null;
+const row71 = rows[3] || null;
+
+// Pure Tufte SVG polyline coordinates for 2021-2026 procurement trend (zero gridlines, direct labels)
+const svgW = 560;
+const svgH = 160;
+const padL = 28;
+const padR = 140;
+const padT = 16;
+const padB = 26;
+const plotW = svgW - padL - padR;
+const plotH = svgH - padT - padB;
+const maxTrendVal = Math.max(
+  30,
+  ...trendPts.flatMap((p) => [p.c45Pct, p.c45_1mPct, p.c45ValPct, p.c71Pct])
+);
+const yMax = Math.ceil(maxTrendVal / 10) * 10;
+const tx = (i: number) =>
+  trendPts.length > 1 ? padL + (i / (trendPts.length - 1)) * plotW : padL;
+const ty = (v: number) => padT + plotH - (v / Math.max(yMax, 1)) * plotH;
+const toPath = (vals: number[]) =>
+  vals.map((v, i) => `${i === 0 ? 'M' : 'L'}${tx(i).toFixed(1)},${ty(v).toFixed(1)}`).join(' ');
+
+const trendSeries =
+  trendPts.length >= 2
+    ? [
+        { key: 'val', label: 'Ehitus mahust (€)', color: '#2c6e49', vals: trendPts.map((p) => p.c45ValPct) },
+        { key: 'c45_1m', label: 'Ehitus ≥ 1 M€', color: '#3a6186', vals: trendPts.map((p) => p.c45_1mPct) },
+        { key: 'c71', label: 'Projekteerimine', color: '#a66a1d', vals: trendPts.map((p) => p.c71Pct) },
+        { key: 'c45', label: 'Ehitus kokku', color: '#767676', vals: trendPts.map((p) => p.c45Pct) },
+      ]
+    : [];
+
+const endLabels = trendSeries
+  .map((s) => {
+    const last = s.vals[s.vals.length - 1];
+    return { ...s, last, y: ty(last) };
+  })
+  .sort((a, b) => a.y - b.y);
+for (let i = 1; i < endLabels.length; i++) {
+  if (endLabels[i].y - endLabels[i - 1].y < 14) {
+    endLabels[i].y = endLabels[i - 1].y + 14;
+  }
+}
+---
+
+<BaseLayout
+  title="Hankeseire (RHR 2021–2026)"
+  description="Avalike ehitus- ja projekteerimishangete väärtuspõhisuse ning koostöiste menetluste seire Riigihangete registri avaandmete põhjal."
+  activeNav="hankeseire"
+>
+  <div class="breadcrumb">
+    <a href={`${base}/`}>Avaleht</a> <span>/</span> <span>Hankeseire</span>
+  </div>
+
+  <!-- Asymmetric opening: thesis left, Tufte KPI summary right -->
+  <section class="tufte-grid">
+    <div class="tufte-main">
+      <p class="kicker">Fookusseire · Riigihangete registri avaandmed (2021–2026)</p>
+      <h1>{pm?.heading || 'Avalikud ehitus- ja projekteerimishanked (RHR seire)'}</h1>
+      {pm?.intro && <p class="lead" set:html={renderInline(pm.intro)} />}
+      <div class="text-actions">
+        <a href={`${base}/teemad/vaartuspohised-hanked/`} class="action-link">
+          Loe: õige hankemudel õigele objektile →
+        </a>
+        <a href={`${base}/pikk-vaade-2035/`} class="action-link-secondary">
+          Pikk vaade 2035 (Samm 3) →
+        </a>
+      </div>
+    </div>
+
+    <aside class="tufte-margin" aria-label="Hankeseire võtmenäitajad">
+      <div class="margin-block">
+        <p class="margin-heading">Jooksva aasta koondpilt</p>
+        <div class="kpi-list">
+          {row45 && (
+            <div class="kpi-row">
+              <div class="kpi-head">
+                <span class="kpi-figure is-alert">
+                  {row45.poDisplay}
+                  <svg class="sparkbar" width="52" height="8" viewBox="0 0 52 8" aria-hidden="true">
+                    <rect x="0" y="1" width="52" height="6" fill="#eceae0" />
+                    <rect x="0" y="1" width={Math.max(2, Math.round((row45.vbPct / 100) * 52))} height="6" fill="#2c6e49" />
+                    <rect x={Math.max(2, Math.round((row45.vbPct / 100) * 52))} y="1" width={Math.max(1, 52 - Math.max(2, Math.round((row45.vbPct / 100) * 52)))} height="6" fill="#9e2a2b" />
+                  </svg>
+                </span>
+                <span class="meta-label">madalaim hind (CPV 45)</span>
+              </div>
+              <div class="kpi-caption">Väärtuspõhiseid {row45.vbDisplay} ({row45.count} hankest)</div>
+            </div>
+          )}
+
+          {row45_1m && (
+            <div class="kpi-row">
+              <div class="kpi-head">
+                <span class="kpi-figure is-ok">
+                  {row45_1m.vbDisplay}
+                  <svg class="sparkbar" width="52" height="8" viewBox="0 0 52 8" aria-hidden="true">
+                    <rect x="0" y="1" width="52" height="6" fill="#eceae0" />
+                    <rect x="0" y="1" width={Math.max(3, Math.round((row45_1m.vbPct / 100) * 52))} height="6" fill="#2c6e49" />
+                  </svg>
+                </span>
+                <span class="meta-label">väärtuspõhine ≥ 1 M€</span>
+              </div>
+              <div class="kpi-caption">{row45_1m.count} suuremat ehitushanget</div>
+            </div>
+          )}
+
+          {row71 && (
+            <div class="kpi-row">
+              <div class="kpi-head">
+                <span class="kpi-figure is-warn">
+                  {row71.vbDisplay}
+                  <svg class="sparkbar" width="52" height="8" viewBox="0 0 52 8" aria-hidden="true">
+                    <rect x="0" y="1" width="52" height="6" fill="#eceae0" />
+                    <rect x="0" y="1" width={Math.max(3, Math.round((row71.vbPct / 100) * 52))} height="6" fill="#a66a1d" />
+                  </svg>
+                </span>
+                <span class="meta-label">projekteerimine (CPV 71)</span>
+              </div>
+              <div class="kpi-caption">{row71.count} hanget (madalaim hind {row71.poDisplay})</div>
+            </div>
+          )}
+
+          {trendPts.length > 0 && (
+            <div class="kpi-row">
+              <div class="kpi-head">
+                <span class="kpi-figure">{trendPts.length} a</span>
+                <span class="meta-label">RHR aegrida</span>
+              </div>
+              <div class="kpi-caption">{trendPts[0].label} – {trendPts[trendPts.length - 1].label}</div>
+            </div>
+          )}
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- Current-year proportion bars + methodology margin note -->
+  {rows.length > 0 && (
+    <section class="tufte-grid" aria-labelledby="current-heading">
+      <div class="tufte-main" style="max-width: 100%;">
+        <h2 id="current-heading" style="margin-top: 0; margin-bottom: 0.6rem;">Väärtuspõhisus ja madalaim hind kategooriate lõikes</h2>
+
+        <div class="figure-legend" style="margin-bottom: 0.85rem;">
+          <span><span class="dot dot-ok">●</span>Väärtuspõhine (kvaliteedi- või elukaarekriteerium)</span>
+          <span><span class="dot dot-alert">●</span>100% madalaim hind</span>
+        </div>
+
+        <div class="tf-list">
+          {rows.map((r) => (
+            <div class="tf-row">
+              <div class="tf-head">
+                <span class="tf-label">
+                  {r.label} <span class="step-count">({r.count})</span>
+                </span>
+                <span class="tf-val">
+                  <span style="color: var(--data-ok);"><strong>{r.vbDisplay}</strong></span>
+                  <span class="tf-share">väärtuspõhine · {r.poDisplay} hind</span>
+                </span>
+              </div>
+              <div class="bar-track tf-track" aria-label={`${r.label}: ${r.vbDisplay} väärtuspõhine, ${r.poDisplay} madalaim hind`}>
+                {r.vbPct > 0 && <div class="seg seg-ok" style={`width:${r.vbPct}%`} />}
+                {r.poPct > 0 && <div class="seg seg-alert" style={`width:${r.poPct}%`} />}
+              </div>
+              {r.detail && <div class="tf-detail" set:html={renderInline(r.detail)} />}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {pm?.marginMarkdown && (
+        <aside class="tufte-margin" aria-label={pm.marginHeading}>
+          <div class="margin-block">
+            <p class="margin-heading">{pm.marginHeading}</p>
+            <div class="tf-margin-prose" set:html={renderMarkdown(pm.marginMarkdown)} />
+          </div>
+        </aside>
+      )}
+    </section>
+  )}
+
+  <!-- 6-year trend SVG chart + booktabs table -->
+  {trendRows.length > 0 && (
+    <>
+      <hr class="rule" />
+      <section class="tufte-grid" aria-labelledby="trend-heading">
+        <div class="tufte-main" style="max-width: 100%;">
+          <h2 id="trend-heading" style="margin-top: 0; margin-bottom: 0.5rem;">{pm.trendHeading}</h2>
+
+          {trendSeries.length > 0 && (
+            <div style="margin: 0.75rem 0 1.25rem; overflow-x: auto;">
+              <svg
+                viewBox={`0 0 ${svgW} ${svgH}`}
+                style="width: 100%; max-width: 600px; height: auto; display: block; overflow: visible;"
+                role="img"
+                aria-label="Väärtuspõhiste hangete osakaalu trend 2021–2026"
+              >
+                <line x1={padL} y1={padT + plotH} x2={padL + plotW} y2={padT + plotH} stroke="#dcd9cc" stroke-width="1" />
+                <text x={padL - 6} y={padT + 4} text-anchor="end" fill="#767676" font-size="9.5" font-family="Consolas, monospace">{yMax}%</text>
+                <text x={padL - 6} y={padT + plotH + 3} text-anchor="end" fill="#767676" font-size="9.5" font-family="Consolas, monospace">0%</text>
+
+                {trendPts.map((p, i) => (
+                  <text
+                    x={tx(i)}
+                    y={padT + plotH + 16}
+                    text-anchor="middle"
+                    fill="#555555"
+                    font-size="10"
+                    font-family="Consolas, monospace"
+                  >
+                    {p.label.replace(/^01–\d+\./, '')}
+                  </text>
+                ))}
+
+                {trendSeries.map((s) => (
+                  <g>
+                    <path d={toPath(s.vals)} fill="none" stroke={s.color} stroke-width="1.8" />
+                    {s.vals.map((v, i) => (
+                      <circle cx={tx(i)} cy={ty(v)} r={i === s.vals.length - 1 ? 3.2 : 2.1} fill={s.color} />
+                    ))}
+                  </g>
+                ))}
+
+                {endLabels.map((l) => (
+                  <text
+                    x={padL + plotW + 8}
+                    y={l.y + 3.5}
+                    fill={l.color}
+                    font-size="10.2"
+                    font-family='"Gill Sans", "Source Sans 3", sans-serif'
+                  >
+                    {l.label} ({String(l.last).replace('.', ',')}%)
+                  </text>
+                ))}
+              </svg>
+            </div>
+          )}
+
+          <div class="table-wrap" style="margin: 0;">
+            <table>
+              <thead>
+                <tr>
+                  {trendHeaders.map((h, idx) => (
+                    <th style={idx > 0 ? 'text-align:right;' : undefined}>{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {trendRows.map((row) => (
+                  <tr>
+                    {row.map((cell, idx) => (
+                      <td class="num-col" style={idx === 0 ? 'text-align:left; font-weight:600;' : undefined} set:html={renderInline(cell)} />
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="tufte-margin">
+          <div class="margin-block">
+            <p class="margin-heading">Peamised tähelepanekud</p>
+            <p style="margin: 0 0 0.65rem;">
+              Kõigist avalikest ehitushangetest (CPV 45) on kogu 2021–2026 perioodil 96–98% jäänud 100% madalaima hinna põhiseks.
+            </p>
+            <p style="margin: 0 0 0.65rem;">
+              Suurhangetes (≥ 1 M€) on 2026. aastal selge nihe väärtuspõhisuse poole, kuid projekteerimishangetes (CPV 71) on kvaliteedikriteeriumide osakaal langenud.
+            </p>
+            <p style="margin: 0;">
+              Eesmärk „Ehituse pikas vaates 2035“ (mõõdik #9): vähendada madalaima hinna hangete osakaalu 2030. aastaks ≤ 50%-ni.
+            </p>
+          </div>
+        </aside>
+      </section>
+    </>
+  )}
+
+  <!-- Major buyers booktabs table -->
+  {buyersRows.length > 0 && (
+    <>
+      <hr class="rule" />
+      <section class="tufte-grid" aria-labelledby="buyers-heading">
+        <div class="tufte-main" style="max-width: 100%;">
+          <h2 id="buyers-heading" style="margin-top: 0; margin-bottom: 0.75rem;">{pm.buyersHeading}</h2>
+          <div class="table-wrap" style="margin: 0;">
+            <table>
+              <thead>
+                <tr>
+                  {buyersHeaders.map((h, idx) => (
+                    <th style={idx > 0 ? 'text-align:right;' : undefined}>{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {buyersRows.map((row) => (
+                  <tr>
+                    {row.map((cell, idx) => (
+                      <td class={idx > 0 ? 'num-col' : undefined} set:html={renderInline(cell)} />
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="tufte-margin">
+          <div class="margin-block">
+            <p class="margin-heading">Seotud seisukohad</p>
+            <ul class="margin-links">
+              <li><a href={`${base}/teemad/vaartuspohised-hanked/`}>Väärtuspõhised hanked ja mudelivalik</a></li>
+              <li><a href={`${base}/teemad/hanketingimused-ja-konkurents/`}>Hanketingimused ja konkurents</a></li>
+              <li><a href={`${base}/teemad/lepingud-ja-vastutus-etu-ja-indekseerimine/`}>Lepingud ja vastutus (ETÜ)</a></li>
+              <li><a href={`${base}/teemad/tark-tellija-ja-kvaliteetne-projekt/`}>Tark tellija ja kvaliteetne projekt</a></li>
+            </ul>
+          </div>
+        </aside>
+      </section>
+    </>
+  )}
+</BaseLayout>

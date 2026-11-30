@@ -1,0 +1,155 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import data from '../data/knowledge.json';
+import { renderInline, renderMarkdown } from '../lib/markdown';
+
+const base = data.basePath || '/huvikaitse';
+const pv = data.pikkVaade || {};
+const tf = pv.transportFunding || null;
+const rows = tf?.rows || [];
+
+const taxRow = rows[0] || null;
+const domesticRow = rows[2] || null;
+const maintRow = rows[3] || null;
+---
+
+<BaseLayout
+  title="Transpordimaksud ja teede rahastamine"
+  description="Transpordiga seotud maksutulu võrdlus riigiteede ja kohalike teede rahastamise ning säilitamisvajadusega."
+  activeNav="transpordimaksud"
+>
+  <div class="breadcrumb">
+    <a href={`${base}/`}>Avaleht</a> <span>/</span> <span>Transpordimaksud</span>
+  </div>
+
+  <!-- Asymmetric opening: thesis left, Tufte KPIs right -->
+  <section class="tufte-grid">
+    <div class="tufte-main">
+      <p class="kicker">Fookusseire · Samm 2 (pikaajalised investeeringud)</p>
+      <h1>{tf?.heading || 'Transpordiga seotud maksutulu ja teede rahastamine'}</h1>
+      {tf?.intro && <p class="lead" set:html={renderInline(tf.intro)} />}
+      <div class="text-actions">
+        <a href={`${base}/teemad/pikk-investeerimisvaade/`} class="action-link">
+          Loe seisukohta: Pikk investeerimisvaade →
+        </a>
+        <a href={`${base}/pikk-vaade-2035/`} class="action-link-secondary">
+          Pikk vaade 2035 (Samm 2) →
+        </a>
+      </div>
+    </div>
+
+    <aside class="tufte-margin" aria-label="Võtmenäitajad">
+      <div class="margin-block">
+        <p class="margin-heading">Võrdlus arvudes</p>
+        <div class="kpi-list">
+          {taxRow && (
+            <div class="kpi-row">
+              <div class="kpi-head">
+                <span class="kpi-figure">{taxRow.amountDisplay} M€</span>
+                <span class="meta-label">transpordimaksud (2025)</span>
+              </div>
+              <div class="kpi-caption">Kütuseaktsiis, MSM, registreerimis- ja teetasud</div>
+            </div>
+          )}
+
+          {domesticRow && (
+            <div class="kpi-row">
+              <div class="kpi-head">
+                <span class="kpi-figure is-mid">
+                  {domesticRow.shareDisplay}
+                  <svg class="sparkbar" width="52" height="8" viewBox="0 0 52 8" aria-hidden="true">
+                    <rect x="0" y="1" width="52" height="6" fill="#eceae0" />
+                    <rect x="0" y="1" width={Math.max(3, Math.round((domesticRow.totalPct / 100) * 52))} height="6" fill="#3a6186" />
+                  </svg>
+                </span>
+                <span class="meta-label">omavahendid teedesse</span>
+              </div>
+              <div class="kpi-caption">{domesticRow.amountDisplay} M€ (riigiteed + KOV toetusfond)</div>
+            </div>
+          )}
+
+          {maintRow && (
+            <div class="kpi-row">
+              <div class="kpi-head">
+                <span class="kpi-figure is-alert">−80,4 M€/a</span>
+                <span class="meta-label">säilitamise puudujääk</span>
+              </div>
+              <div class="kpi-caption">TRAM vajadus {maintRow.amountDisplay} M€/a vs kava 137,1 M€/a</div>
+            </div>
+          )}
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- Proportion comparison + methodology margin note -->
+  {rows.length > 0 && (
+    <section class="tufte-grid" aria-labelledby="tf-chart-heading">
+      <div class="tufte-main" style="max-width: 100%;">
+        <h2 id="tf-chart-heading" style="margin-top: 0; margin-bottom: 0.65rem;">
+          Maksutulu, teehoiu eelarve ja säilitamisvajaduse proportsioon
+        </h2>
+
+        <div class="figure-legend" style="margin-bottom: 0.85rem;">
+          <span><span class="dot" style="color:#444440;">●</span>Maksutulu (alus)</span>
+          <span><span class="dot dot-mid">●</span>Eesti maksutulust</span>
+          <span><span class="dot" style="color:#9eb3c6;">●</span>EL välisvahendid</span>
+          <span><span class="dot dot-ok">●</span>Säilitamise kava</span>
+          <span><span class="dot dot-alert">●</span>Aastane puudujääk</span>
+        </div>
+
+        <div class="tf-list">
+          {rows.map((r) => (
+            <div class="tf-row">
+              <div class="tf-head">
+                <span class="tf-label">{r.label}</span>
+                <span class="tf-val">
+                  <strong>{r.amountDisplay} M€</strong>
+                  {r.shareDisplay && <span class="tf-share">({r.shareDisplay})</span>}
+                </span>
+              </div>
+              <div class="bar-track tf-track" aria-label={`${r.label}: ${r.amountDisplay} M€ (${r.shareDisplay})`}>
+                {r.kind === 'alus' && <div class="seg seg-base" style={`width:${r.totalPct}%`} />}
+                {r.kind === 'omavahend' && <div class="seg seg-mid" style={`width:${r.totalPct}%`} />}
+                {r.kind === 'jagatud' && (
+                  <>
+                    <div class="seg seg-mid" style={`width:${r.part1Pct}%`} />
+                    <div class="seg seg-eu" style={`width:${r.part2Pct}%`} />
+                  </>
+                )}
+                {r.kind === 'puudujaak' && (
+                  <>
+                    <div class="seg seg-ok" style={`width:${r.part1Pct}%`} />
+                    <div class="seg seg-alert" style={`width:${r.part2Pct}%`} />
+                  </>
+                )}
+              </div>
+              {r.detail && <div class="tf-detail" set:html={renderInline(r.detail)} />}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <aside class="tufte-margin" aria-label={tf?.marginHeading || 'Metoodika ja allikad'}>
+        {tf?.marginMarkdown && (
+          <div class="margin-block">
+            <p class="margin-heading">{tf.marginHeading}</p>
+            <div class="tf-margin-prose" set:html={renderMarkdown(tf.marginMarkdown)} />
+          </div>
+        )}
+
+        <div class="margin-block">
+          <p class="margin-heading">Seotud seisukohad</p>
+          <ul class="margin-links">
+            <li><a href={`${base}/teemad/pikk-investeerimisvaade/`}>Pikk investeerimisvaade</a></li>
+            <li><a href={`${base}/teemad/kontratsuklilisus-ja-valmisolekuplaan/`}>Kontratsüklilisus ja valmisolekuplaan</a></li>
+            <li><a href={`${base}/teemad/maksud-ja-regulatsioonid-kaevandamise-maksustamine/`}>Maksud ja ettevõtlusregulatsioonid</a></li>
+            <li><a href={`${base}/pikk-vaade-2035/`}>Pikk vaade 2035 (mõõdikud #7 ja #25)</a></li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+  )}
+</BaseLayout>

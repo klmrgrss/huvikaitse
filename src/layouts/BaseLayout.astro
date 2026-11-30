@@ -5,7 +5,7 @@ import data from '../data/knowledge.json';
 interface Props {
   title: string;
   description?: string;
-  activeNav?: 'home' | 'pikk-vaade' | 'teemad' | 'riigikogu' | 'analuusid';
+  activeNav?: 'home' | 'pikk-vaade' | 'hankeseire' | 'transpordimaksud' | 'teemad' | 'riigikogu' | 'analuusid';
 }
 
 const site = data.site || {};
@@ -40,8 +40,9 @@ const footerEmail = site.footerEmail || 'eeel@eeel.ee';
       <div class="page-wrap header-inner">
         <a href={`${base}/`} class="brand-link">{siteName}</a>
         <nav class="main-nav" aria-label="Peamenüü">
-          <a href={`${base}/`} class:list={['nav-link', { active: activeNav === 'home' }]}>Avaleht</a>
           <a href={`${base}/pikk-vaade-2035/`} class:list={['nav-link', { active: activeNav === 'pikk-vaade' }]}>Pikk vaade 2035</a>
+          <a href={`${base}/hankeseire/`} class:list={['nav-link', { active: activeNav === 'hankeseire' }]}>Hankeseire</a>
+          <a href={`${base}/transpordimaksud/`} class:list={['nav-link', { active: activeNav === 'transpordimaksud' }]}>Transpordimaksud</a>
           <a href={`${base}/teemad/`} class:list={['nav-link', { active: activeNav === 'teemad' }]}>Teemad ({data.counts.topics})</a>
           {data.analyses.length > 0 && (
             <a href={`${base}/analuusid/`} class:list={['nav-link', { active: activeNav === 'analuusid' }]}>Analüüsid</a>
