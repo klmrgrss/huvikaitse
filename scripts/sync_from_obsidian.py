@@ -429,6 +429,10 @@ def parse_pikk_vaade_dashboard(meta: dict, body_resolved: str) -> dict:
                     "detail": r[4].strip() if len(r) > 4 else "",
                 })
 
+            trend_heading = ""
+            trend_headers = []
+            trend_rows = []
+            trend_points = []
             buyers_heading = ""
             buyers_headers = []
             buyers_rows = []
@@ -440,7 +444,22 @@ def parse_pikk_vaade_dashboard(meta: dict, body_resolved: str) -> dict:
                 sub_end = sub_matches[idx + 1].start() if idx + 1 < len(sub_matches) else len(content)
                 sub_body = content[sm.end() : sub_end].strip()
                 sub_slug = slugify(sub_title)
-                if "suurtellija" in sub_slug or "hankija" in sub_slug:
+                if "trend" in sub_slug or "aastane" in sub_slug:
+                    trend_heading = sub_title
+                    _, t_headers, t_rows = extract_first_table_and_intro(sub_body)
+                    trend_headers = t_headers
+                    trend_rows = t_rows
+                    for tr in t_rows:
+                        if len(tr) >= 6:
+                            trend_points.append({
+                                "label": tr[0].replace("**", "").strip(),
+                                "c45Pct": parse_pct(tr[1].split("(")[0]),
+                                "c45_1mPct": parse_pct(tr[2].split("(")[0]),
+                                "c45_5mPct": parse_pct(tr[3].split("(")[0]),
+                                "c45ValPct": parse_pct(tr[4].split("(")[0]),
+                                "c71Pct": parse_pct(tr[5].split("(")[0]),
+                            })
+                elif "suurtellija" in sub_slug or "hankija" in sub_slug:
                     buyers_heading = sub_title
                     _, b_headers, b_rows = extract_first_table_and_intro(sub_body)
                     buyers_headers = b_headers
@@ -454,6 +473,10 @@ def parse_pikk_vaade_dashboard(meta: dict, body_resolved: str) -> dict:
                 "heading": heading,
                 "intro": intro,
                 "rows": pm_rows,
+                "trendHeading": trend_heading,
+                "trendHeaders": trend_headers,
+                "trendRows": trend_rows,
+                "trendPoints": trend_points,
                 "buyersHeading": buyers_heading,
                 "buyersHeaders": buyers_headers,
                 "buyersRows": buyers_rows,
