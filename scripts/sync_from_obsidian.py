@@ -822,8 +822,8 @@ def parse_ootused_2027(meta: dict, body_resolved: str) -> dict:
     total_items = sum(len(p["items"]) for p in pillars)
     rec_items = sum(1 for p in pillars for it in p["items"] if it["isRecommended"])
     return {
-        "kicker": str(meta.get("kiker") or "Eesti Ehitusettevõtjate Liit · 2027–2031"),
-        "title": str(meta.get("pealkiri") or "Ootused ja prioriteedid järgmisele Riigikogu koosseisule"),
+        "kicker": str(meta.get("kiker") or "Eesti Ehitusettevõtjate Liit"),
+        "title": str(meta.get("pealkiri") or "Ootused ja prioriteedid 2027–2031"),
         "contactEmail": str(meta.get("kontakt_email") or "eeel@eeel.ee"),
         "lead": lead,
         "glossary": glossary,
