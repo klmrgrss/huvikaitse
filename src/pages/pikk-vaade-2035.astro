@@ -119,7 +119,13 @@ function kpiCellClass(header: string, idx: number): string {
       const e = s.eeelCounts || { edasiminek: 0, osaline: 0, kriitiline: 0 };
       const isDominant = s.num === 2 || s.code === 'Samm 2' || s.code === 'E2';
       return (
-        <div class="step-row">
+        <div
+          class="step-row is-clickable"
+          data-jump-step={s.code}
+          role="button"
+          tabindex="0"
+          title={`Filtreeri tegevuste tabel: ${s.code}. ${s.name}`}
+        >
           <div class="step-title">
             <strong>{s.code}.</strong> {s.name}
             <span class="step-count">({s.total})</span>
@@ -320,6 +326,42 @@ function kpiCellClass(header: string, idx: number): string {
         btn.classList.add('active');
         activeStatus = btn.getAttribute('data-status') || 'all';
         applyActionFilters();
+      });
+    });
+
+    // Clickable 7-step rows -> filter actions & smooth scroll + flash
+    function jumpToStep(stepCode: string) {
+      activeStep = stepCode;
+      activeStatus = 'all';
+      document.querySelectorAll('#step-toggles .toggle-btn').forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-step') === stepCode);
+      });
+      document.querySelectorAll('#status-toggles .toggle-btn').forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-status') === 'all');
+      });
+      applyActionFilters();
+      const target = document.getElementById('tegevused');
+      if (target) {
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+        const tbl = document.getElementById('actions-table');
+        if (tbl) {
+          tbl.classList.remove('flash');
+          void tbl.offsetWidth;
+          tbl.classList.add('flash');
+        }
+      }
+    }
+
+    document.querySelectorAll('.step-row[data-jump-step]').forEach((row) => {
+      const code = row.getAttribute('data-jump-step');
+      if (!code) return;
+      row.addEventListener('click', () => jumpToStep(code));
+      row.addEventListener('keydown', (e) => {
+        if ((e as KeyboardEvent).key === 'Enter' || (e as KeyboardEvent).key === ' ') {
+          e.preventDefault();
+          jumpToStep(code);
+        }
       });
     });
 

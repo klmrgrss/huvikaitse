@@ -13,6 +13,7 @@ export function getStaticPaths() {
 const { topic } = Astro.props;
 const base = data.basePath || '/huvikaitse';
 const contentHtml = renderMarkdown(topic.markdown);
+const facts = topic.facts || [];
 ---
 
 <BaseLayout title={topic.title} description={topic.summary} activeNav="teemad">
@@ -35,8 +36,38 @@ const contentHtml = renderMarkdown(topic.markdown);
       <div class="prose" set:html={contentHtml} />
     </div>
 
-    <!-- Tufte margin column: contextual metadata & related topics directly beside content -->
-    <aside class="tufte-margin" aria-label="Teema metaandmed ja seosed">
+    <!-- Tufte margin column: sourced key facts + contextual metadata directly beside content -->
+    <aside class="tufte-margin" aria-label="Võtmefaktid ja seosed">
+      {facts.length > 0 && (
+        <div class="margin-block">
+          <p class="margin-heading">Võtmefaktid</p>
+          <div class="fact-list">
+            {facts.map((f) => (
+              <div class="fact-item">
+                <div class="fact-figure">{f.figure}</div>
+                <div class="fact-label">{f.label}</div>
+                {f.source && (
+                  <div class="fact-source">
+                    Allikas:{' '}
+                    {f.link ? (
+                      <a
+                        href={f.link}
+                        target={f.link.startsWith('http') ? '_blank' : undefined}
+                        rel={f.link.startsWith('http') ? 'noopener' : undefined}
+                      >
+                        {f.source}
+                      </a>
+                    ) : (
+                      f.source
+                    )}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
       <div class="margin-block">
         <p class="margin-heading">Valdkond</p>
         <p style="margin: 0 0 0.35rem; color: var(--ink);">
@@ -66,11 +97,16 @@ const contentHtml = renderMarkdown(topic.markdown);
         </div>
       )}
 
-      <div class="margin-block">
-        <p class="margin-heading">Navigatsioon</p>
+      <div class="margin-block no-print">
+        <p class="margin-heading">Navigatsioon ja väljatrükk</p>
         <ul class="margin-links" style="font-family: var(--font-sans); font-size: 0.84rem;">
           <li><a href={`${base}/teemad/`}>← Kõik teemad</a></li>
           <li><a href={`${base}/pikk-vaade-2035/`}>Pikk vaade 2035 töölaud →</a></li>
+          <li>
+            <button type="button" class="toggle-btn" onclick="window.print()">
+              Prindi / salvesta PDF
+            </button>
+          </li>
         </ul>
       </div>
     </aside>

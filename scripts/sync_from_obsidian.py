@@ -677,6 +677,167 @@ def parse_pikk_vaade_dashboard(meta: dict, body_resolved: str) -> dict:
     }
 
 
+def normalize_fact_link(link: str) -> str:
+    link = (link or "").strip()
+    if not link:
+        return ""
+    if link.startswith(("http://", "https://")):
+        return link
+    if link.startswith(BASE_PATH + "/") or link == BASE_PATH:
+        return link
+    if link.startswith("/"):
+        return f"{BASE_PATH}{link}"
+    return link
+
+
+def extract_facts_section(md: str):
+    """Extract optional ## Võtmefaktid table into a list of dicts and strip the section from body."""
+    m = re.search(
+        r"^##\s+V[õo]tmefaktid\s*\n([\s\S]*?)(?=^##\s+|\Z)",
+        md,
+        flags=re.IGNORECASE | re.MULTILINE,
+    )
+    if not m:
+        return [], md
+    _, _, rows = extract_first_table_and_intro(m.group(1))
+    facts = []
+    for r in rows:
+        if len(r) < 2:
+            continue
+        fig = r[0].replace("**", "").strip()
+        lbl = r[1].strip()
+        src = r[2].strip() if len(r) > 2 else ""
+        lnk = normalize_fact_link(r[3]) if len(r) > 3 else ""
+        if fig and fig != "—":
+            facts.append({
+                "figure": fig,
+                "label": lbl,
+                "source": src,
+                "link": lnk,
+            })
+    cleaned = (md[: m.start()].rstrip() + "\n\n" + md[m.end() :].lstrip()).strip()
+    return facts, cleaned
+
+
+def parse_ootused_2027(meta: dict, body_resolved: str) -> dict:
+    """Parse Veeb/Ootused 2027 — prioriteedid.md into structured pillars, facts, and proposals."""
+    sections = split_h2_sections(body_resolved)
+    lead = ""
+    glossary = []
+    timeline = []
+    pillars = []
+
+    for heading, content in sections:
+        h_slug = slugify(heading)
+        if h_slug == "sissejuhatus":
+            lead = content
+            continue
+        if "sonastik" in h_slug:
+            _, _, rows = extract_first_table_and_intro(content)
+            for r in rows:
+                if len(r) >= 2:
+                    glossary.append({
+                        "term": r[0].replace("**", "").strip(),
+                        "definition": r[1].strip(),
+                    })
+            continue
+        if "ajaakn" in h_slug:
+            _, _, rows = extract_first_table_and_intro(content)
+            for r in rows:
+                if len(r) >= 2:
+                    timeline.append({
+                        "date": r[0].replace("**", "").strip(),
+                        "title": r[1].replace("**", "").strip(),
+                        "focus": r[2].strip() if len(r) > 2 else "",
+                        "isKey": (r[3].strip().lower() in ("jah", "yes", "true", "1")) if len(r) > 3 else False,
+                    })
+            continue
+        if "suunad" in h_slug or "ettepanekud" in h_slug:
+            p_matches = list(re.finditer(r"^###\s+(\d+)\.\s+(.+?)\s*$", content, flags=re.M))
+            for idx, pm in enumerate(p_matches):
+                p_num = int(pm.group(1))
+                p_title = pm.group(2).strip()
+                p_end = p_matches[idx + 1].start() if idx + 1 < len(p_matches) else len(content)
+                p_body = content[pm.end() : p_end].strip()
+
+                prob_m = re.search(r"^\*\*Probleem:\*\*\s*(.+)$", p_body, flags=re.M)
+                foc_m = re.search(r"^\*\*Fookus:\*\*\s*(.+)$", p_body, flags=re.M)
+                problem = prob_m.group(1).strip() if prob_m else ""
+                focus = foc_m.group(1).strip() if foc_m else ""
+
+                facts = []
+                items = []
+                sub_matches = list(re.finditer(r"^####\s+(.+?)\s*$", p_body, flags=re.M))
+                for s_idx, sm in enumerate(sub_matches):
+                    s_slug = slugify(sm.group(1))
+                    s_end = sub_matches[s_idx + 1].start() if s_idx + 1 < len(sub_matches) else len(p_body)
+                    s_body = p_body[sm.end() : s_end].strip()
+                    _, _, rows = extract_first_table_and_intro(s_body)
+                    if "fakt" in s_slug:
+                        for r in rows:
+                            if len(r) >= 2:
+                                facts.append({
+                                    "figure": r[0].replace("**", "").strip(),
+                                    "label": r[1].strip(),
+                                    "source": r[2].strip() if len(r) > 2 else "",
+                                    "link": normalize_fact_link(r[3]) if len(r) > 3 else "",
+                                })
+                    elif "ettepanek" in s_slug:
+                        for r in rows:
+                            if len(r) < 3:
+                                continue
+                            item_id = r[0].replace("**", "").strip()
+                            item_title = r[1].replace("**", "").strip()
+                            coalition = r[2].strip()
+                            ctypes_raw = r[3].strip() if len(r) > 3 else ""
+                            ctypes = [c.strip() for c in ctypes_raw.split(",") if c.strip()]
+                            decider = r[4].strip() if len(r) > 4 else ""
+                            eeel_role = r[5].strip() if len(r) > 5 else ""
+                            related = r[6].strip() if len(r) > 6 else ""
+                            focus_lvl = r[7].strip() if len(r) > 7 else ""
+                            bg = r[8].strip() if len(r) > 8 else ""
+                            items.append({
+                                "id": item_id,
+                                "pillarNum": p_num,
+                                "pillarTitle": p_title,
+                                "title": item_title,
+                                "coalitionText": coalition,
+                                "changeTypes": ctypes,
+                                "decider": decider,
+                                "eeelRole": eeel_role,
+                                "related": related,
+                                "focusLevel": focus_lvl,
+                                "isRecommended": "soovitus" in focus_lvl.lower() or "põhi" in focus_lvl.lower(),
+                                "background": bg,
+                            })
+                pillars.append({
+                    "num": p_num,
+                    "title": p_title,
+                    "problem": problem,
+                    "focus": focus,
+                    "facts": facts,
+                    "items": items,
+                })
+
+    total_items = sum(len(p["items"]) for p in pillars)
+    rec_items = sum(1 for p in pillars for it in p["items"] if it["isRecommended"])
+    return {
+        "kicker": str(meta.get("kiker") or "Eesti Ehitusettevõtjate Liit · 2027–2031"),
+        "title": str(meta.get("pealkiri") or "Ootused ja prioriteedid järgmisele Riigikogu koosseisule"),
+        "contactEmail": str(meta.get("kontakt_email") or "eeel@eeel.ee"),
+        "lead": lead,
+        "glossary": glossary,
+        "timeline": timeline,
+        "pillars": pillars,
+        "counts": {
+            "pillars": len(pillars),
+            "items": total_items,
+            "recommended": rec_items,
+        },
+        "updated": str(meta.get("uuendatud") or meta.get("kuupaev") or ""),
+    }
+
+
 def main():
     docs = []
     route_map = {}
@@ -713,6 +874,9 @@ def main():
                 elif veeb_id == "pikk-vaade-2035":
                     kind = "veeb_pikk_vaade"
                     route = "/pikk-vaade-2035/"
+                elif veeb_id == "ootused-2027":
+                    kind = "veeb_ootused_2027"
+                    route = "/ootused-2027/"
                 else:
                     kind = "analuus"
                     route = f"/analuusid/{slug}/"
@@ -751,6 +915,7 @@ def main():
     riigikogu = None
     site_config = None
     pikk_vaade_dashboard = None
+    ootused_2027 = None
 
     slug_to_doc = {d["slug"]: d for d in docs}
 
@@ -765,6 +930,12 @@ def main():
         if d["kind"] == "veeb_pikk_vaade":
             pikk_vaade_dashboard = parse_pikk_vaade_dashboard(d["meta"], resolved_md)
             continue
+
+        if d["kind"] == "veeb_ootused_2027":
+            ootused_2027 = parse_ootused_2027(d["meta"], resolved_md)
+            continue
+
+        facts, resolved_md = extract_facts_section(resolved_md)
 
         key_points = [clean_wikilink_value(b) for b in extract_callout_lines(d["rawBody"], "tip")]
         red_lines = [clean_wikilink_value(b) for b in extract_callout_lines(d["rawBody"], "warning")]
@@ -804,6 +975,7 @@ def main():
             "summary": summary[:260] + ("…" if len(summary) > 260 else ""),
             "keyPoints": key_points,
             "redLines": red_lines,
+            "facts": facts,
             "markdown": html_ready_md,
             "backlinks": [],
         }
@@ -859,6 +1031,7 @@ def main():
         "analyses": analyses,
         "riigikogu": riigikogu,
         "pikkVaade": pikk_vaade_dashboard,
+        "ootused2027": ootused_2027,
     }
 
     os.makedirs(os.path.dirname(OUT_JSON), exist_ok=True)
@@ -870,7 +1043,8 @@ def main():
         f"{len(analyses)} analyses, siteConfig={bool(site_config)}, "
         f"pikkVaadeActions={len(pikk_vaade_dashboard['actions']) if pikk_vaade_dashboard else 0}, "
         f"pikkVaadeKPIs={len(pikk_vaade_dashboard['kpis']) if pikk_vaade_dashboard else 0}, "
-        f"extraSections={len(pikk_vaade_dashboard['extraSections']) if pikk_vaade_dashboard else 0}"
+        f"ootused2027Items={ootused_2027['counts']['items'] if ootused_2027 else 0}, "
+        f"topicFacts={sum(len(t['facts']) for t in topics)}"
     )
 
 

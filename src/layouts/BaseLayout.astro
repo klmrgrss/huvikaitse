@@ -5,7 +5,8 @@ import data from '../data/knowledge.json';
 interface Props {
   title: string;
   description?: string;
-  activeNav?: 'home' | 'pikk-vaade' | 'hankeseire' | 'transpordimaksud' | 'teemad' | 'riigikogu' | 'analuusid';
+  activeNav?: 'home' | 'pikk-vaade' | 'hankeseire' | 'transpordimaksud' | 'teemad' | 'riigikogu' | 'analuusid' | 'ootused-2027';
+  noindex?: boolean;
 }
 
 const site = data.site || {};
@@ -14,6 +15,7 @@ const {
   title,
   description = site.description || 'Eesti Ehitusettevõtjate Liidu (EEEL) seisukohad ja „Ehituse pikk vaade 2035“ seire.',
   activeNav = 'home',
+  noindex = false,
 } = Astro.props;
 
 const base = data.basePath || '/huvikaitse';
@@ -28,6 +30,7 @@ const footerEmail = site.footerEmail || 'eeel@eeel.ee';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title === 'Avaleht' ? siteName : `${title} · ${siteName}`}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -69,5 +72,10 @@ const footerEmail = site.footerEmail || 'eeel@eeel.ee';
         </div>
       </div>
     </footer>
+    <script>
+      window.addEventListener('beforeprint', () => {
+        document.querySelectorAll('details').forEach((d) => d.setAttribute('open', ''));
+      });
+    </script>
   </body>
 </html>

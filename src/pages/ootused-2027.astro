@@ -1,0 +1,632 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import data from '../data/knowledge.json';
+import { renderInline } from '../lib/markdown';
+
+const base = data.basePath || '/huvikaitse';
+const o = data.ootused2027 || {
+  kicker: 'Eesti Ehitusettevõtjate Liit · 2027–2031',
+  title: 'Ootused ja prioriteedid järgmisele Riigikogu koosseisule',
+  contactEmail: 'eeel@eeel.ee',
+  lead: '',
+  glossary: [],
+  timeline: [],
+  pillars: [],
+  counts: { pillars: 0, items: 0, recommended: 0 },
+  updated: '',
+};
+
+const allItems = o.pillars.flatMap((p) =>
+  p.items.map((it) => ({
+    id: it.id,
+    pillarNum: p.num,
+    pillarTitle: p.title,
+    title: it.title,
+    coalitionText: it.coalitionText,
+    changeTypes: it.changeTypes || [],
+    decider: it.decider,
+    focusLevel: it.focusLevel,
+    isRecommended: Boolean(it.isRecommended),
+  }))
+);
+---
+
+<BaseLayout
+  title={o.title}
+  description="Eesti Ehitusettevõtjate Liidu 6 strateegilist suunda ja 12 konkreetset ettepanekut aastateks 2027–2031."
+  activeNav="ootused-2027"
+  noindex={true}
+>
+  <div class="breadcrumb">
+    <a href={`${base}/`}>Avaleht</a> <span>/</span> <span>Ootused 2027–2031</span>
+  </div>
+
+  <!-- Asymmetric opening: editorial thesis + 6-pillar index left, glossary + tool guide right -->
+  <section class="tufte-grid">
+    <div class="tufte-main">
+      <p class="kicker">{o.kicker}</p>
+      <h1>{o.title}</h1>
+      <p class="lead" set:html={renderInline(o.lead)} />
+
+      <ol class="pillar-index">
+        {o.pillars.map((p) => (
+          <li>
+            <span class="pillar-num">{p.num}</span>
+            <a href={`#suund-${p.num}`}>{p.title}</a>
+          </li>
+        ))}
+      </ol>
+
+      <div class="text-actions no-print">
+        <a href="#maatriks" class="action-link">Sinu prioriteetide koond ↓</a>
+        <a href="#ajaaknad" class="action-link-secondary">Olulised ajaaknad ↓</a>
+        <button type="button" class="toggle-btn" onclick="window.print()">Prindi / salvesta PDF</button>
+      </div>
+    </div>
+
+    <aside class="tufte-margin" aria-label="Kasutusjuhend ja lühendid">
+      <div class="margin-block">
+        <p class="margin-heading">Kuidas tööriist toimib</p>
+        <p style="margin: 0 0 0.5rem;">
+          Märgi iga ettepaneku juures selle prioriteetsus (<strong>Kõrge</strong>, <strong>Keskmine</strong> või{' '}
+          <strong>Madal</strong>) ja soovi korral lühimärkus. Fookuse hoidmiseks soovitame märkida kõrgeimaks
+          prioriteediks kuni 5–6 keskset ettepanekut.
+        </p>
+        <p style="margin: 0; font-family: var(--font-sans); font-size: 0.8rem; color: var(--ink-muted);">
+          Valikud hoitakse ainult sinu brauseris; lehe allservast saad kokkuvõtte ühe klõpsuga e-kirjaga saata või
+          kopeerida.
+        </p>
+      </div>
+
+      {o.glossary && o.glossary.length > 0 && (
+        <div class="margin-block">
+          <p class="margin-heading">Lühendid</p>
+          <dl class="gloss">
+            {o.glossary.map((g) => (
+              <>
+                <dt>{g.term}</dt>
+                <dd>{g.definition}</dd>
+              </>
+            ))}
+          </dl>
+        </div>
+      )}
+    </aside>
+  </section>
+
+  {o.timeline && o.timeline.length > 0 && (
+    <>
+      <hr class="rule" />
+      <section id="ajaaknad" aria-labelledby="ajaaknad-heading">
+        <p class="kicker">Ajakava</p>
+        <h2 id="ajaaknad-heading" style="margin-top: 0;">Olulised ajaaknad</h2>
+        <ul class="timeline-list">
+          {o.timeline.map((t) => (
+            <li class:list={['timeline-item', { 'is-key': t.isKey }]}>
+              <span class="timeline-date">{t.date}</span>
+              <span class="timeline-dot" aria-hidden="true" />
+              <div class="timeline-body">
+                <strong>{t.title}</strong>
+                {t.focus && <span>{t.focus}</span>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </>
+  )}
+
+  <!-- 6 Strategic Pillars: Problem -> Proposal -> 2-3 Sourced Facts + Interactive Priority Cards -->
+  {o.pillars.map((p) => (
+    <>
+      <hr class="rule" />
+      <section class="pillar-section" id={`suund-${p.num}`} aria-labelledby={`suund-h-${p.num}`}>
+        <div class="tufte-grid pillar-intro">
+          <div class="tufte-main">
+            <div class="pillar-head">
+              <span class="pillar-badge" aria-hidden="true">{p.num}</span>
+              <div>
+                <p class="kicker" style="margin-bottom: 0.15rem;">Suund {p.num}</p>
+                <h2 id={`suund-h-${p.num}`} style="margin: 0; font-style: normal;">{p.title}</h2>
+              </div>
+            </div>
+
+            {p.problem && (
+              <p class="pillar-block">
+                <span class="inline-tag">Probleem</span>
+                <span set:html={renderInline(p.problem)} />
+              </p>
+            )}
+
+            {p.focus && (
+              <p class="pillar-block">
+                <span class="inline-tag is-focus">Fookus</span>
+                <span set:html={renderInline(p.focus)} />
+              </p>
+            )}
+          </div>
+
+          <aside class="tufte-margin pillar-facts" aria-label={`Suund ${p.num} võtmefaktid`}>
+            {p.facts && p.facts.length > 0 && (
+              <div class="margin-block">
+                <p class="margin-heading">Võtmefaktid</p>
+                <div class="fact-list">
+                  {p.facts.map((f) => (
+                    <div class="fact-item">
+                      <div class="fact-figure">{f.figure}</div>
+                      <div class="fact-label">{f.label}</div>
+                      {f.source && (
+                        <div class="fact-source">
+                          Allikas:{' '}
+                          {f.link ? (
+                            <a
+                              href={f.link}
+                              target={f.link.startsWith('http') ? '_blank' : undefined}
+                              rel={f.link.startsWith('http') ? 'noopener' : undefined}
+                            >
+                              {f.source}
+                            </a>
+                          ) : (
+                            f.source
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </aside>
+        </div>
+
+        <div class="prio-items">
+          {p.items.map((it) => {
+            const domId = `item-${it.id.replace(/[^a-zA-Z0-9]/g, '-')}`;
+            return (
+              <article class="prio-card" id={domId} data-item-id={it.id}>
+                <div class="prio-body">
+                  <div class="prio-idrow">
+                    <span class="prio-id">{it.id}</span>
+                    <h3 class="prio-title">{it.title}</h3>
+                    {it.isRecommended ? (
+                      <span class="meta-chip is-rec">Põhisoovitus</span>
+                    ) : (
+                      <span class="meta-chip">Täiendav</span>
+                    )}
+                    {(it.changeTypes || []).map((ct) => (
+                      <span class="meta-chip is-type">{ct}</span>
+                    ))}
+                  </div>
+
+                  <blockquote class="coalition-quote">
+                    <span class="coalition-label">Ettepanek koalitsioonilepingusse</span>
+                    „{it.coalitionText}“
+                  </blockquote>
+
+                  <dl class="prio-kv">
+                    {it.decider && (
+                      <>
+                        <dt>Otsustaja</dt>
+                        <dd>{it.decider}</dd>
+                      </>
+                    )}
+                    {it.eeelRole && (
+                      <>
+                        <dt>EEEL-i panus</dt>
+                        <dd>{it.eeelRole}</dd>
+                      </>
+                    )}
+                    {it.related && (
+                      <>
+                        <dt>Seotud teema</dt>
+                        <dd set:html={renderInline(it.related)} />
+                      </>
+                    )}
+                  </dl>
+
+                  {it.background && (
+                    <details class="prio-details">
+                      <summary>Taust ja kontekst</summary>
+                      <p set:html={renderInline(it.background)} />
+                    </details>
+                  )}
+                </div>
+
+                <div class="prio-panel" aria-label={`Prioriteetsus: ${it.id} ${it.title}`}>
+                  <div class="prio-panel-group">
+                    <span class="panel-label">Sinu prioriteet</span>
+                    <div class="seg-group" role="group" aria-label={`Prioriteet ${it.id}`}>
+                      <button type="button" data-prio="3" aria-pressed="false">Kõrge</button>
+                      <button type="button" data-prio="2" aria-pressed="false">Keskmine</button>
+                      <button type="button" data-prio="1" aria-pressed="false">Madal</button>
+                    </div>
+                    <span class="print-prio-val" data-print-prio={it.id}>Märkimata</span>
+                  </div>
+
+                  <div class="prio-panel-group prio-note-wrap">
+                    <label class="panel-label" for={`${domId}-note`}>Märkus (valikuline)</label>
+                    <input
+                      id={`${domId}-note`}
+                      type="text"
+                      class="panel-input"
+                      data-note-for={it.id}
+                      placeholder="täiendus või rõhuasetus…"
+                    />
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+    </>
+  ))}
+
+  <hr class="rule" />
+
+  <!-- Live Prioritization Summary / Matrix -->
+  <section id="maatriks" aria-labelledby="maatriks-heading">
+    <p class="kicker">Kokkuvõte</p>
+    <h2 id="maatriks-heading" style="margin-top: 0;">Sinu prioriteetide koond</h2>
+    <p style="max-width: 66ch; color: var(--ink-secondary); margin-bottom: 1.25rem;">
+      Ülevaade sinu märgitud prioriteetidest. Kiibile klõpsates liigud otse vastava ettepaneku juurde.
+    </p>
+
+    <div class="summary-stats" id="summary-stats" aria-live="polite">
+      <div><strong id="st-total">0 / {allItems.length}</strong><span>märgitud</span></div>
+      <div><strong id="st-hi" class="is-alert">0</strong><span>kõrge prioriteet</span></div>
+      <div><strong id="st-md" class="is-warn">0</strong><span>keskmine</span></div>
+      <div><strong id="st-lo">0</strong><span>madal</span></div>
+    </div>
+    <p id="hi-hint" class="hi-hint hidden">
+      Soovitus: fookuse hoidmiseks vali kõrgeimaks prioriteediks kuni 5–6 keskset ettepanekut.
+    </p>
+
+    <div class="prio-matrix" id="prio-matrix" role="region" aria-label="Prioriteetide jaotus">
+      <div class="matrix-row">
+        <div class="matrix-label is-hi">Kõrge</div>
+        <div class="matrix-cells" data-bucket="3"></div>
+      </div>
+      <div class="matrix-row">
+        <div class="matrix-label is-md">Keskmine</div>
+        <div class="matrix-cells" data-bucket="2"></div>
+      </div>
+      <div class="matrix-row">
+        <div class="matrix-label is-lo">Madal</div>
+        <div class="matrix-cells" data-bucket="1"></div>
+      </div>
+      <div class="matrix-row">
+        <div class="matrix-label is-none">Märkimata</div>
+        <div class="matrix-cells" data-bucket="0"></div>
+      </div>
+    </div>
+
+    <div class="copy-fallback hidden no-print" id="copy-fallback">
+      <label class="panel-label" for="copy-textarea">Vali tekst ja kopeeri (Ctrl/Cmd+C)</label>
+      <textarea id="copy-textarea" readonly rows="8"></textarea>
+    </div>
+  </section>
+
+  <!-- Sticky Variant A Bottom Toolbar -->
+  <div class="tool-bar no-print" role="region" aria-label="Prioriteetide tööriistariba">
+    <div class="page-wrap tool-bar-inner">
+      <div class="tool-bar-meta">
+        <input
+          id="respondent-name"
+          type="text"
+          class="toolbar-name-input"
+          placeholder="Nimi / ettevõte (valikuline)"
+          aria-label="Sinu nimi või ettevõte"
+        />
+        <span id="bar-status" class="toolbar-status">Valikud salvestuvad selles brauseris</span>
+      </div>
+      <div class="tool-bar-actions">
+        <button type="button" class="tb-btn" id="btn-compact" aria-pressed="false">Kompaktne vaade</button>
+        <button type="button" class="tb-btn" id="btn-copy-tsv">Kopeeri tabelina</button>
+        <button type="button" class="tb-btn" id="btn-copy-txt">Kopeeri valikud</button>
+        <button type="button" class="tb-btn is-primary" id="btn-email">Saada e-kirjaga</button>
+        <button type="button" class="tb-btn is-subtle" id="btn-reset">Lähtesta</button>
+      </div>
+    </div>
+  </div>
+
+  <script define:vars={{ allItems, contactEmail: o.contactEmail || 'eeel@eeel.ee' }}>
+    (function () {
+      const LS_KEY = 'eeel-ootused-2027-v1';
+      const PRIO_LABELS = { 3: 'Kõrge', 2: 'Keskmine', 1: 'Madal', 0: 'Märkimata' };
+      const PRIO_CLASS = { 3: 's-hi', 2: 's-md', 1: 's-lo', 0: '' };
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      let state = { respondent: '', items: {} };
+      try {
+        const raw = localStorage.getItem(LS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            state.respondent = typeof parsed.respondent === 'string' ? parsed.respondent : '';
+            state.items = parsed.items && typeof parsed.items === 'object' ? parsed.items : {};
+          }
+        }
+      } catch (e) {}
+
+      function getEntry(id) {
+        if (!state.items[id]) state.items[id] = { prio: 0, note: '' };
+        return state.items[id];
+      }
+
+      function save() {
+        try {
+          localStorage.setItem(LS_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      const nameInput = document.getElementById('respondent-name');
+      const barStatus = document.getElementById('bar-status');
+      const stTotal = document.getElementById('st-total');
+      const stHi = document.getElementById('st-hi');
+      const stMd = document.getElementById('st-md');
+      const stLo = document.getElementById('st-lo');
+      const hiHint = document.getElementById('hi-hint');
+      const copyFallback = document.getElementById('copy-fallback');
+      const copyTextarea = document.getElementById('copy-textarea');
+      const btnCompact = document.getElementById('btn-compact');
+      const btnReset = document.getElementById('btn-reset');
+
+      function setStatus(msg) {
+        if (barStatus) barStatus.textContent = msg;
+      }
+
+      function domIdFor(id) {
+        return 'item-' + String(id).replace(/[^a-zA-Z0-9]/g, '-');
+      }
+
+      function jumpToItem(id) {
+        const el = document.getElementById(domIdFor(id));
+        if (!el) return;
+        el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+        el.classList.remove('flash');
+        void el.offsetWidth;
+        el.classList.add('flash');
+      }
+
+      function updateCardUI(card) {
+        const id = card.getAttribute('data-item-id');
+        if (!id) return;
+        const entry = getEntry(id);
+        card.classList.remove('s-hi', 's-md', 's-lo');
+        if (PRIO_CLASS[entry.prio]) card.classList.add(PRIO_CLASS[entry.prio]);
+        card.querySelectorAll('.seg-group button').forEach((btn) => {
+          const v = Number(btn.getAttribute('data-prio'));
+          btn.setAttribute('aria-pressed', String(entry.prio === v));
+        });
+        const printEl = card.querySelector('[data-print-prio]');
+        if (printEl) printEl.textContent = PRIO_LABELS[entry.prio] || 'Märkimata';
+        const noteEl = card.querySelector('input[data-note-for]');
+        if (noteEl && noteEl.value !== (entry.note || '')) {
+          noteEl.value = entry.note || '';
+        }
+      }
+
+      function renderSummary() {
+        let hi = 0, md = 0, lo = 0;
+        const buckets = { 3: [], 2: [], 1: [], 0: [] };
+        allItems.forEach((it) => {
+          const entry = getEntry(it.id);
+          const p = entry.prio || 0;
+          if (p === 3) hi++;
+          else if (p === 2) md++;
+          else if (p === 1) lo++;
+          buckets[p].push({ item: it, note: (entry.note || '').trim() });
+        });
+
+        const rated = hi + md + lo;
+        if (stTotal) stTotal.textContent = `${rated} / ${allItems.length}`;
+        if (stHi) stHi.textContent = String(hi);
+        if (stMd) stMd.textContent = String(md);
+        if (stLo) stLo.textContent = String(lo);
+        if (hiHint) hiHint.classList.toggle('hidden', hi <= 6);
+
+        [3, 2, 1, 0].forEach((b) => {
+          const container = document.querySelector(`.matrix-cells[data-bucket="${b}"]`);
+          if (!container) return;
+          container.textContent = '';
+          if (!buckets[b].length) {
+            const empty = document.createElement('span');
+            empty.className = 'matrix-empty';
+            empty.textContent = '—';
+            container.appendChild(empty);
+            return;
+          }
+          buckets[b].forEach(({ item, note }) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'prio-chip' + (b === 0 ? ' is-muted' : '');
+            btn.textContent = `${item.id} ${item.title}` + (note ? ' *' : '');
+            btn.title = note ? `${item.id} ${item.title} — Märkus: ${note}` : `${item.id} ${item.title}`;
+            btn.addEventListener('click', () => jumpToItem(item.id));
+            container.appendChild(btn);
+          });
+        });
+
+        setStatus(
+          rated > 0
+            ? `Märgitud ${rated} / ${allItems.length} (kõrge: ${hi}) · salvestatud selles brauseris`
+            : 'Valikud salvestuvad selles brauseris'
+        );
+      }
+
+      function buildPlainText() {
+        const lines = [];
+        lines.push('EEEL ootused 2027–2031 — prioriteetide tagasiside');
+        if (state.respondent.trim()) {
+          lines.push('Vastaja: ' + state.respondent.trim());
+        }
+        lines.push('Kuupäev: ' + new Date().toISOString().slice(0, 10));
+        lines.push('');
+
+        [3, 2, 1].forEach((level) => {
+          const group = allItems.filter((it) => (getEntry(it.id).prio || 0) === level);
+          if (!group.length) return;
+          lines.push(`${PRIO_LABELS[level].toUpperCase()} PRIORITEET (${group.length}):`);
+          group.forEach((it) => {
+            const note = (getEntry(it.id).note || '').trim();
+            lines.push(`- ${it.id} ${it.title}${note ? ' | Märkus: ' + note : ''}`);
+          });
+          lines.push('');
+        });
+
+        const unratedNotes = allItems.filter(
+          (it) => !(getEntry(it.id).prio || 0) && (getEntry(it.id).note || '').trim()
+        );
+        if (unratedNotes.length) {
+          lines.push('MÄRKUSED (prioriteet märkimata):');
+          unratedNotes.forEach((it) => {
+            lines.push(`- ${it.id} ${it.title} | Märkus: ${getEntry(it.id).note.trim()}`);
+          });
+          lines.push('');
+        }
+
+        const unratedCount = allItems.filter((it) => !(getEntry(it.id).prio || 0)).length;
+        if (unratedCount === allItems.length && !unratedNotes.length) {
+          lines.push('(Ühtegi prioriteeti pole veel märgitud.)');
+        } else if (unratedCount > 0) {
+          lines.push(`Märkimata jäänud ettepanekuid: ${unratedCount}`);
+        }
+        return lines.join('\n');
+      }
+
+      function buildTSV() {
+        const header = ['Vastaja', 'ID', 'Suund', 'Ettepanek', 'EEEL vaikimisi', 'Minu prioriteet', 'Märkus', 'Koalitsioonilepingu sõnastus'];
+        const rows = allItems.map((it) => {
+          const e = getEntry(it.id);
+          return [
+            state.respondent.trim(),
+            it.id,
+            `${it.pillarNum}. ${it.pillarTitle}`,
+            it.title,
+            it.focusLevel || '',
+            PRIO_LABELS[e.prio || 0],
+            (e.note || '').trim(),
+            it.coalitionText,
+          ];
+        });
+        return [header, ...rows]
+          .map((r) => r.map((v) => String(v || '').replace(/[\t\r\n]+/g, ' ')).join('\t'))
+          .join('\n');
+      }
+
+      function copyText(txt, okMsg) {
+        function fallback() {
+          if (copyFallback && copyTextarea) {
+            copyFallback.classList.remove('hidden');
+            copyTextarea.value = txt;
+            copyTextarea.focus();
+            copyTextarea.select();
+            copyFallback.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+          }
+          setStatus('Vali tekst kastist ja kopeeri (Ctrl/Cmd+C).');
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(
+            () => {
+              if (copyFallback) copyFallback.classList.add('hidden');
+              setStatus(okMsg);
+            },
+            fallback
+          );
+        } else {
+          fallback();
+        }
+      }
+
+      // Bind cards
+      document.querySelectorAll('.prio-card[data-item-id]').forEach((card) => {
+        const id = card.getAttribute('data-item-id');
+        if (!id) return;
+        updateCardUI(card);
+
+        card.querySelectorAll('.seg-group button').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const v = Number(btn.getAttribute('data-prio'));
+            const entry = getEntry(id);
+            entry.prio = entry.prio === v ? 0 : v;
+            save();
+            updateCardUI(card);
+            renderSummary();
+          });
+        });
+
+        const noteEl = card.querySelector('input[data-note-for]');
+        if (noteEl) {
+          noteEl.addEventListener('input', () => {
+            getEntry(id).note = noteEl.value;
+            save();
+            renderSummary();
+          });
+        }
+      });
+
+      if (nameInput) {
+        nameInput.value = state.respondent || '';
+        nameInput.addEventListener('input', () => {
+          state.respondent = nameInput.value;
+          save();
+        });
+      }
+
+      // Compact mode
+      let compact = false;
+      btnCompact?.addEventListener('click', () => {
+        compact = !compact;
+        document.body.classList.toggle('compact-mode', compact);
+        btnCompact.textContent = compact ? 'Täisvaade' : 'Kompaktne vaade';
+        btnCompact.setAttribute('aria-pressed', String(compact));
+      });
+
+      document.getElementById('btn-copy-txt')?.addEventListener('click', () => {
+        copyText(buildPlainText(), 'Valikud kopeeritud — kleebi e-kirja või sõnumisse.');
+      });
+
+      document.getElementById('btn-copy-tsv')?.addEventListener('click', () => {
+        copyText(buildTSV(), 'Tabel kopeeritud — kleebi Excelisse või SharePointi.');
+      });
+
+      document.getElementById('btn-email')?.addEventListener('click', () => {
+        const subject = encodeURIComponent(
+          'EEEL ootused 2027–2031: prioriteetide tagasiside' +
+            (state.respondent.trim() ? ' (' + state.respondent.trim() + ')' : '')
+        );
+        const body = encodeURIComponent(buildPlainText());
+        window.location.href = `mailto:${contactEmail}?subject=${subject}&body=${body}`;
+        setStatus('Avan e-kirja mustandi… Kui klient ei avane, kasuta „Kopeeri valikud“.');
+      });
+
+      let confirmReset = false;
+      let resetTimer = null;
+      btnReset?.addEventListener('click', () => {
+        if (!confirmReset) {
+          confirmReset = true;
+          btnReset.textContent = 'Kinnita lähtestamine';
+          btnReset.classList.add('is-danger');
+          resetTimer = setTimeout(() => {
+            confirmReset = false;
+            btnReset.textContent = 'Lähtesta';
+            btnReset.classList.remove('is-danger');
+          }, 4000);
+          return;
+        }
+        clearTimeout(resetTimer);
+        confirmReset = false;
+        btnReset.textContent = 'Lähtesta';
+        btnReset.classList.remove('is-danger');
+        state = { respondent: state.respondent, items: {} };
+        save();
+        document.querySelectorAll('.prio-card[data-item-id]').forEach(updateCardUI);
+        renderSummary();
+        setStatus('Valikud lähtestatud.');
+      });
+
+      renderSummary();
+    })();
+  </script>
+</BaseLayout>
