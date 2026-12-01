@@ -1,5 +1,5 @@
 {
-  "syncedAtIso": "2026-12-01T12:00:49Z",
+  "syncedAtIso": "2026-12-01T12:04:39Z",
   "syncedAtDisplay": "01.12.2026",
   "basePath": "/huvikaitse",
   "site": {
@@ -10,7 +10,7 @@
     "homeLead": "Siia on koondatud Eesti Ehitusettevõtjate Liidu seisukohad ehitusvaldkonna majanduspoliitilistes, õigusloome ja töösuhete küsimustes. Ehitusettevõtjate ja tööandjate ühendusena koondame sektori kogemuse ning esindame liikmete ühiseid huve suhetes riigi, omavalitsuste, tellijate, teiste sektori esindusorganisatsioonide ja rahvusvaheliste partneritega.",
     "homePikkVaadeKicker": "Ühiskondlik kokkulepe · 09.06.2021",
     "homePikkVaadeTitle": "Ehituse pikk vaade 2035 — avalik seiretöölaud",
-    "homePikkVaadeBody": "Vabariigi Valitsus ja 18 partnerit (linnad, ülikoolid ja erialaliidud) leppisid 2021. aastal kokku **seitse suurt sammu** ja 38 tegevust, eesmärgiga lahendada ehitussektori struktuursed probleemid. Nende tegevuste mõjuks on hinnatud **+404,5 mln eurot** ehk +1,59% SKP-st. Seiretöölaud võrdleb seniseid vaheülevaateid tegeliku edenemisega turul ning koondab 25 aastate lõikes jälgitavat tuummõõdikut.",
+    "homePikkVaadeBody": "Vabariigi Valitsus ja 18 partnerit (linnad, ülikoolid ja erialaliidud) leppisid 2021. aastal kokku **seitse suurt sammu** ja 38 tegevust, eesmärgiga lahendada ehitussektori struktuursed probleemid. Nende tegevuste mõjuks on hinnatud **+404,5 mln eurot** ehk +1,59% SKP-st. Seiretöölaud võrdleb seniseid vaheülevaateid tegeliku edenemisega turul ning esitab ettepaneku 25 aastate lõikes jälgitava tuummõõdiku süsteemi loomiseks.",
     "homePikkVaadeGdpNote": "Samm 2 (kontratsüklilised riigi investeeringud) moodustab 70,9% kogu kokkuleppe majandusmõjust.",
     "homeWorkgroupsMargin": "EEEL-i seisukohad kujunevad kolmes alalises töörühmas, mis koondavad ehitusettevõtete juhte ja valdkonna praktikuid. Katusraamistikuks on ühiskondlik kokkulepe [„Ehituse pikk vaade 2035“](/huvikaitse/teemad/ehituse-pikk-vaade-2035-kokkulepe-ja-seire/).",
     "homeTopicsMargin": "Liidu seisukohad lähtuvad avatud ja ettevõtlust toetava majanduskeskkonna, ausa konkurentsi ning kvaliteetse elukeskkonna põhimõttest — lahendused on suunatud kogu ühiskonna ja majanduse pikaajalisele kasule.",
@@ -885,7 +885,7 @@
   "pikkVaade": {
     "kicker": "Avalik seiretöölaud · 09.06.2021 ühiskondlik kokkulepe",
     "title": "Ehituse pikk vaade 2035",
-    "lead": "Vabariigi Valitsuse (27.04.2021) ja 18 osapoole (09.06.2021) ühiskondlik kokkulepe seitsme suure sammu ja 38 tegevuse elluviimiseks. Siin võrdleme Kliimaministeeriumi vaheülevaadet (20.01.2026) tegeliku mõjuga turul ning koondame aastate lõikes jälgitavad seiremõõdikud.",
+    "lead": "Vabariigi Valitsuse (27.04.2021) ja 18 osapoole (09.06.2021) ühiskondlik kokkulepe seitsme suure sammu ja 38 tegevuse elluviimiseks. Siin võrdleme Kliimaministeeriumi vaheülevaadet (20.01.2026) tegeliku mõjuga turul ning esitame ettepaneku aastate lõikes jälgitavate seiremõõdikute süsteemi loomiseks.",
     "kpiCards": [
       {
         "value": "18",
@@ -935,8 +935,8 @@
       "Seotud EEEL-i teema",
       "Märkused"
     ],
-    "kpisHeading": "Aastate lõikes jälgitavad seiremõõdikud",
-    "kpisIntro": "Avalikest statistikaallikatest ja 1× aastas EEEL-i liikmeküsitlusest korratav mõõdikupank.",
+    "kpisHeading": "[ETTEPANEK] Aastate lõikes jälgitavad seiremõõdikud",
+    "kpisIntro": "**Ettepanek seirekava loomiseks:** tegemist on alles kavandatava mõõdikupangaga (mitte veel täies mahus toimiva riikliku seiresüsteemiga), mille eesmärk on koondada avalikest statistikaallikatest ja 1× aastas toimuvast EEEL-i liikmeküsitlusest korratavad võtmenäitajad. Üksikud alamseired (sh RHR hankeseire ja transpordimaksude võrdlus) on juba töös.",
     "kpiHeaders": [
       "#",
       "Mõõdik ja ühik",
