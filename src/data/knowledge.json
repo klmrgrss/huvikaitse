@@ -1,5 +1,5 @@
 {
-  "syncedAtIso": "2026-12-01T12:04:39Z",
+  "syncedAtIso": "2026-12-01T12:10:50Z",
   "syncedAtDisplay": "01.12.2026",
   "basePath": "/huvikaitse",
   "site": {
@@ -1213,7 +1213,7 @@
         "Ehitus (CPV 45)",
         "Ehitus ≥ 1 M€",
         "Ehitus ≥ 5 M€",
-        "Ehitus mahust (€)",
+        "Ehituse rahaline maht",
         "Projekteerimine (CPV 71)",
         "Koostöiseid ≥ 1 M€"
       ],

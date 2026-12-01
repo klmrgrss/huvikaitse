@@ -22,7 +22,7 @@ const row71 = rows[3] || null;
 const svgW = 560;
 const svgH = 160;
 const padL = 28;
-const padR = 140;
+const padR = 172;
 const padT = 16;
 const padB = 26;
 const plotW = svgW - padL - padR;
@@ -41,7 +41,7 @@ const toPath = (vals: number[]) =>
 const trendSeries =
   trendPts.length >= 2
     ? [
-        { key: 'val', label: 'Ehitus mahust (€)', color: '#2c6e49', vals: trendPts.map((p) => p.c45ValPct) },
+        { key: 'val', label: 'Ehituse rahaline maht', color: '#2c6e49', vals: trendPts.map((p) => p.c45ValPct) },
         { key: 'c45_1m', label: 'Ehitus ≥ 1 M€', color: '#3a6186', vals: trendPts.map((p) => p.c45_1mPct) },
         { key: 'c71', label: 'Projekteerimine', color: '#a66a1d', vals: trendPts.map((p) => p.c71Pct) },
         { key: 'c45', label: 'Ehitus kokku', color: '#767676', vals: trendPts.map((p) => p.c45Pct) },

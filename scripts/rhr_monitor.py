@@ -492,7 +492,7 @@ Kolmanda suure sammu (avalik sektor targa tellijana) tegelikku seisu mõõdab ot
 
 ### Aastane trend {START_YEAR}–{cur['year']} (väärtuspõhiste hangete osakaal)
 
-| Aasta | Ehitus (CPV 45) | Ehitus ≥ 1 M€ | Ehitus ≥ 5 M€ | Ehitus mahust (€) | Projekteerimine (CPV 71) | Koostöiseid ≥ 1 M€ |
+| Aasta | Ehitus (CPV 45) | Ehitus ≥ 1 M€ | Ehitus ≥ 5 M€ | Ehituse rahaline maht | Projekteerimine (CPV 71) | Koostöiseid ≥ 1 M€ |
 |---|---:|---:|---:|---:|---:|---:|
 """
     for ys in yearly_stats:
