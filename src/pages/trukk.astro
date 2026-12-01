@@ -1,0 +1,464 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import data from '../data/knowledge.json';
+import { renderInline, renderMarkdown } from '../lib/markdown';
+
+const base = data.basePath || '/huvikaitse';
+const site = data.site || {};
+const pv = data.pikkVaade || {};
+const steps = pv.steps || [];
+const actions = pv.actions || [];
+const kpis = pv.kpis || [];
+const pm = pv.procurementMonitor || null;
+const tf = pv.transportFunding || null;
+const o = data.ootused2027 || null;
+
+const actionHeaders =
+  pv.actionHeaders && pv.actionHeaders.length >= 6
+    ? pv.actionHeaders
+    : ['Nr', 'Tegevus ja põhiväljund', 'Vastutaja', 'KLIM 2026', 'EEEL-i hinnang ja selgitus', 'Seotud teema', 'Märkused'];
+const kpiHeaders =
+  pv.kpiHeaders && pv.kpiHeaders.length >= 2
+    ? pv.kpiHeaders
+    : ['#', 'Mõõdik ja ühik', 'Samm', 'Baastase', '2030 / 2035 siht ja võrdlus', 'Andmeallikas', 'Sagedus'];
+
+function formatAssessment(md: string): string {
+  const html = renderInline(md);
+  return html
+    .replace(/🟢\/🟡\s*/g, '<span class="dot dot-warn">◐</span>')
+    .replace(/🟢\s*/g, '<span class="dot dot-ok">●</span>')
+    .replace(/🟡\s*/g, '<span class="dot dot-warn">●</span>')
+    .replace(/🔴\s*/g, '<span class="dot dot-alert">●</span>')
+    .replace(/⛔\s*/g, '<span class="dot dot-conflict">◆</span>');
+}
+---
+
+<BaseLayout
+  title="Kogu avaliku veebi väljatrükk"
+  description="Eesti Ehitusettevõtjate Liidu avaliku huvikaitseveebi terviklik prindivaade."
+  noindex={true}
+>
+  <div class="breadcrumb no-print">
+    <a href={`${base}/`}>Avaleht</a> <span>/</span> <span>Kogu veeb väljatrükiks</span>
+  </div>
+
+  <!-- Screen-only Print Controls -->
+  <section class="print-controls no-print" aria-label="Väljatrüki seaded">
+    <div class="print-controls-head">
+      <div>
+        <p class="kicker" style="margin-bottom: 0.25rem;">Koondväljatrükk · A4 / PDF</p>
+        <h1 style="margin: 0;">Kogu avalik veeb ühes väljatrükis</h1>
+      </div>
+      <button type="button" class="print-primary-btn" onclick="window.print()">
+        Prindi / salvesta PDF
+      </button>
+    </div>
+
+    <p style="margin: 0.65rem 0 0.85rem; color: var(--ink-secondary); max-width: 72ch;">
+      Vali allpool, millised osad väljatrükki kaasata (vaikimisi kõik). Printimisel (või „Salvesta PDF-ina“) paigutub iga
+      põhipeatükk puhtale lehele.
+    </p>
+
+    <div class="print-checks" id="print-checks">
+      <label><input type="checkbox" data-chapter="ch-avaleht" checked /> 1. Avaleht ja ülevaade</label>
+      <label><input type="checkbox" data-chapter="ch-pikk-vaade" checked /> 2. Pikk vaade 2035 ({actions.length} tegevust, {kpis.length} mõõdikut)</label>
+      <label><input type="checkbox" data-chapter="ch-hankeseire" checked /> 3. Hankeseire (RHR)</label>
+      <label><input type="checkbox" data-chapter="ch-transpordimaksud" checked /> 4. Transpordimaksud</label>
+      <label><input type="checkbox" data-chapter="ch-teemad" checked /> 5. Kõik teemakaardid ({data.topics.length})</label>
+      {o && <label><input type="checkbox" data-chapter="ch-ootused" checked /> 6. Ootused ja prioriteedid 2027–2031</label>}
+    </div>
+  </section>
+
+  <!-- Cover & Table of Contents -->
+  <section class="print-cover">
+    <p class="kicker">{site.homeKicker || 'Eesti Ehitusettevõtjate Liit'}</p>
+    <h1>{site.homeTitle || 'EEELi seisukohad'} — koondväljatrükk</h1>
+    <p class="lead" set:html={renderInline(site.homeLead || '')} />
+    <p style="font-family: var(--font-sans); font-size: 0.86rem; color: var(--ink-muted);">
+      Sünkroonitud: <span class="mono-num">{data.syncedAtDisplay}</span> · {data.counts.topics} valdkonnateemat ·{' '}
+      {steps.length} suurt sammu · {actions.length} tegevust · {kpis.length} seiremõõdiku ettepanekut
+    </p>
+
+    <div class="print-toc">
+      <p class="margin-heading">Sisukord</p>
+      <ol>
+        <li data-toc="ch-avaleht"><a href="#ch-avaleht">Avaleht, töörühmad ja aluspõhimõte</a></li>
+        <li data-toc="ch-pikk-vaade"><a href="#ch-pikk-vaade">Ehituse pikk vaade 2035 — seiretöölaud</a></li>
+        <li data-toc="ch-hankeseire"><a href="#ch-hankeseire">Avalikud ehitus- ja projekteerimishanked (RHR seire)</a></li>
+        <li data-toc="ch-transpordimaksud"><a href="#ch-transpordimaksud">Transpordiga seotud maksutulu ja teede rahastamine</a></li>
+        <li data-toc="ch-teemad">
+          <a href="#ch-teemad">Valdkonnateemad ({data.topics.length})</a>
+          <ul class="print-toc-sub">
+            {data.topics.map((t, idx) => (
+              <li><a href={`#topic-${t.slug}`}>{idx + 1}. {t.title}</a></li>
+            ))}
+          </ul>
+        </li>
+        {o && <li data-toc="ch-ootused"><a href="#ch-ootused">{o.title}</a></li>}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 1. Avaleht -->
+  <section class="print-chapter" id="ch-avaleht">
+    <p class="kicker">Peatükk 1 · Ülevaade</p>
+    <h2>Avaleht, kolm töörühma ja aluspõhimõte</h2>
+    <div class="prose">
+      <h3>{site.homePikkVaadeTitle || 'Ehituse pikk vaade 2035'}</h3>
+      <div set:html={renderMarkdown(site.homePikkVaadeBody || '')} />
+
+      <h3>Kolm töörühma</h3>
+      {data.workgroups.map((wg) => {
+        const wgTopics = data.topics.filter((t) => t.workgroup === wg.title);
+        return (
+          <div style="margin-bottom: 1rem;">
+            <p style="margin-bottom: 0.25rem;"><strong>{wg.title}</strong> — {wg.summary}</p>
+            <p style="font-family: var(--font-sans); font-size: 0.85rem; color: var(--ink-secondary); margin: 0;">
+              Teemad: {wgTopics.map((t) => t.title).join(' · ')}
+            </p>
+          </div>
+        );
+      })}
+
+      <h3>Töökorraldus ja aluspõhimõte</h3>
+      <div set:html={renderMarkdown(site.homeWorkgroupsMargin || '')} />
+      <div set:html={renderMarkdown(site.homeTopicsMargin || '')} />
+    </div>
+  </section>
+
+  <!-- 2. Pikk vaade 2035 -->
+  <section class="print-chapter" id="ch-pikk-vaade">
+    <p class="kicker">Peatükk 2 · {pv.kicker || 'Ühiskondlik kokkulepe'}</p>
+    <h2>{pv.title || 'Ehituse pikk vaade 2035'}</h2>
+    <p class="lead" set:html={renderInline(pv.lead || '')} />
+
+    <h3>{pv.stepsHeading || '7 suure sammu täitmine'}</h3>
+    {steps.map((s) => {
+      const tot = Math.max(s.total || 1, 1);
+      const k = s.klimCounts || { valmis: 0, toos: 0, alustatud: 0, seisab: 0 };
+      const e = s.eeelCounts || { edasiminek: 0, osaline: 0, kriitiline: 0 };
+      const isDominant = s.num === 2 || s.code === 'Samm 2';
+      return (
+        <div class="step-row">
+          <div class="step-title">
+            <strong>{s.code}.</strong> {s.name} <span class="step-count">({s.total})</span>
+          </div>
+          <div class="step-bars">
+            <span class="bar-lbl">{pv.klimBarLabel || 'KLIM 2026'}</span>
+            <div class="bar-track">
+              {k.valmis > 0 && <div class="seg seg-ok" style={`width:${(k.valmis / tot) * 100}%`} />}
+              {k.toos > 0 && <div class="seg seg-mid" style={`width:${(k.toos / tot) * 100}%`} />}
+              {k.alustatud > 0 && <div class="seg seg-warn" style={`width:${(k.alustatud / tot) * 100}%`} />}
+              {k.seisab > 0 && <div class="seg seg-alert" style={`width:${(k.seisab / tot) * 100}%`} />}
+            </div>
+            <span class="bar-num">{k.valmis}/{k.toos}/{k.alustatud}/{k.seisab}</span>
+
+            <span class="bar-lbl">{pv.eeelBarLabel || 'EEEL hinnang'}</span>
+            <div class="bar-track">
+              {e.edasiminek > 0 && <div class="seg seg-ok" style={`width:${(e.edasiminek / tot) * 100}%`} />}
+              {e.osaline > 0 && <div class="seg seg-warn" style={`width:${(e.osaline / tot) * 100}%`} />}
+              {e.kriitiline > 0 && <div class="seg seg-alert" style={`width:${(e.kriitiline / tot) * 100}%`} />}
+            </div>
+            <span class="bar-num">{e.edasiminek}/{e.osaline}/{e.kriitiline}</span>
+          </div>
+          <div class:list={['step-gdp', { 'is-dominant': isDominant }]}>
+            +{s.gdpMln} M€/a
+            <span class="step-gdp-share">{s.gdpShare} SKP mõjust</span>
+          </div>
+        </div>
+      );
+    })}
+
+    <h3 style="margin-top: 2rem;">{pv.actionsHeading || 'Tegevuste täitmise ülevaade'} ({actions.length})</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>{actionHeaders[0]}</th>
+            <th>{actionHeaders[1]}</th>
+            <th>{actionHeaders[2]}</th>
+            <th>{actionHeaders[3]}</th>
+            <th>{actionHeaders[4]}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {actions.map((a) => (
+            <tr>
+              <td class="num-col" style="text-align:left;">{a.nr}</td>
+              <td set:html={renderInline(a.title)} />
+              <td class="status-col">{a.owner}</td>
+              <td class="status-col">{a.klimStatus}</td>
+              <td set:html={formatAssessment(a.eeelAssessment)} />
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top: 2rem;">{pv.kpisHeading || '[ETTEPANEK] Aastate lõikes jälgitavad seiremõõdikud'} ({kpis.length})</h3>
+    {pv.kpisIntro && <p style="color: var(--ink-secondary);" set:html={renderInline(pv.kpisIntro)} />}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            {kpiHeaders.map((h) => <th>{h}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {kpis.map((k) => {
+            const cells = k.cells || [k.id, k.name, k.step, k.baseline, k.target, k.source, k.frequency];
+            return (
+              <tr>
+                {kpiHeaders.map((_, idx) => (
+                  <td set:html={idx === 0 ? (cells[idx] || '').replace(/\*\*/g, '') : renderInline(cells[idx] || '—')} />
+                ))}
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 3. Hankeseire -->
+  {pm && (
+    <section class="print-chapter" id="ch-hankeseire">
+      <p class="kicker">Peatükk 3 · Fookusseire</p>
+      <h2>{pm.heading}</h2>
+      <p class="lead" set:html={renderInline(pm.intro || '')} />
+
+      <div class="tf-list">
+        {(pm.rows || []).map((r) => (
+          <div class="tf-row">
+            <div class="tf-head">
+              <span class="tf-label">{r.label} <span class="step-count">({r.count})</span></span>
+              <span class="tf-val">
+                <span style="color: var(--data-ok);"><strong>{r.vbDisplay}</strong></span>
+                <span class="tf-share">väärtuspõhine · {r.poDisplay} hind</span>
+              </span>
+            </div>
+            <div class="bar-track tf-track">
+              {r.vbPct > 0 && <div class="seg seg-ok" style={`width:${r.vbPct}%`} />}
+              {r.poPct > 0 && <div class="seg seg-alert" style={`width:${r.poPct}%`} />}
+            </div>
+            {r.detail && <div class="tf-detail" set:html={renderInline(r.detail)} />}
+          </div>
+        ))}
+      </div>
+
+      {pm.trendRows && pm.trendRows.length > 0 && (
+        <>
+          <h3>{pm.trendHeading}</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>{(pm.trendHeaders || []).map((h) => <th>{h}</th>)}</tr>
+              </thead>
+              <tbody>
+                {pm.trendRows.map((row) => (
+                  <tr>{row.map((c) => <td set:html={renderInline(c)} />)}</tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
+
+      {pm.buyersRows && pm.buyersRows.length > 0 && (
+        <>
+          <h3>{pm.buyersHeading}</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>{(pm.buyersHeaders || []).map((h) => <th>{h}</th>)}</tr>
+              </thead>
+              <tbody>
+                {pm.buyersRows.map((row) => (
+                  <tr>{row.map((c) => <td set:html={renderInline(c)} />)}</tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
+
+      {pm.marginMarkdown && (
+        <div class="prose" style="margin-top: 1.25rem;">
+          <h3>{pm.marginHeading}</h3>
+          <div set:html={renderMarkdown(pm.marginMarkdown)} />
+        </div>
+      )}
+    </section>
+  )}
+
+  <!-- 4. Transpordimaksud -->
+  {tf && (
+    <section class="print-chapter" id="ch-transpordimaksud">
+      <p class="kicker">Peatükk 4 · Fookusseire</p>
+      <h2>{tf.heading}</h2>
+      <p class="lead" set:html={renderInline(tf.intro || '')} />
+
+      <div class="tf-list">
+        {(tf.rows || []).map((r) => (
+          <div class="tf-row">
+            <div class="tf-head">
+              <span class="tf-label">{r.label}</span>
+              <span class="tf-val">
+                <strong>{r.amountDisplay} M€</strong>
+                {r.shareDisplay && <span class="tf-share">({r.shareDisplay})</span>}
+              </span>
+            </div>
+            <div class="bar-track tf-track">
+              {r.kind === 'alus' && <div class="seg seg-base" style={`width:${r.totalPct}%`} />}
+              {r.kind === 'omavahend' && <div class="seg seg-mid" style={`width:${r.totalPct}%`} />}
+              {r.kind === 'jagatud' && (
+                <>
+                  <div class="seg seg-mid" style={`width:${r.part1Pct}%`} />
+                  <div class="seg seg-eu" style={`width:${r.part2Pct}%`} />
+                </>
+              )}
+              {r.kind === 'puudujaak' && (
+                <>
+                  <div class="seg seg-ok" style={`width:${r.part1Pct}%`} />
+                  <div class="seg seg-alert" style={`width:${r.part2Pct}%`} />
+                </>
+              )}
+            </div>
+            {r.detail && <div class="tf-detail" set:html={renderInline(r.detail)} />}
+          </div>
+        ))}
+      </div>
+
+      {tf.marginMarkdown && (
+        <div class="prose" style="margin-top: 1.25rem;">
+          <h3>{tf.marginHeading}</h3>
+          <div set:html={renderMarkdown(tf.marginMarkdown)} />
+        </div>
+      )}
+    </section>
+  )}
+
+  <!-- 5. Kõik 16 teemakaarti -->
+  <section class="print-chapter" id="ch-teemad">
+    <p class="kicker">Peatükk 5 · Valdkonnateemad ({data.topics.length})</p>
+    <h2>EEELi seisukohad teemade lõikes</h2>
+
+    {data.topics.map((t, idx) => (
+      <article class="print-topic" id={`topic-${t.slug}`}>
+        <div class="tufte-grid">
+          <div class="tufte-main">
+            <p class="kicker" style="margin-bottom: 0.25rem;">
+              Teema {idx + 1} / {data.topics.length} · {t.workgroup}
+              {t.updated ? ` · ${t.updated}` : ''}
+            </p>
+            <h3 style="font-size: 1.5rem; font-style: normal; margin: 0 0 0.75rem;">{t.title}</h3>
+            <div class="prose" set:html={renderMarkdown(t.markdown)} />
+          </div>
+
+          <aside class="tufte-margin">
+            {t.facts && t.facts.length > 0 && (
+              <div class="margin-block">
+                <p class="margin-heading">Võtmefaktid</p>
+                <div class="fact-list">
+                  {t.facts.map((f) => (
+                    <div class="fact-item">
+                      <div class="fact-figure">{f.figure}</div>
+                      <div class="fact-label">{f.label}</div>
+                      {f.source && <div class="fact-source">Allikas: {f.source}</div>}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </aside>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <!-- 6. Ootused ja prioriteedid 2027-2031 -->
+  {o && (
+    <section class="print-chapter" id="ch-ootused">
+      <p class="kicker">Peatükk 6 · {o.kicker}</p>
+      <h2>{o.title}</h2>
+      <p class="lead" set:html={renderInline(o.lead || '')} />
+
+      {(o.pillars || []).map((p) => (
+        <div class="print-pillar">
+          <div class="tufte-grid">
+            <div class="tufte-main">
+              <h3 style="font-style: normal; font-size: 1.35rem; margin-top: 0;">
+                {p.num}. {p.title}
+              </h3>
+              {p.problem && (
+                <p class="pillar-block">
+                  <span class="inline-tag">Probleem</span>
+                  <span set:html={renderInline(p.problem)} />
+                </p>
+              )}
+              {p.focus && (
+                <p class="pillar-block">
+                  <span class="inline-tag is-focus">Fookus</span>
+                  <span set:html={renderInline(p.focus)} />
+                </p>
+              )}
+            </div>
+            <aside class="tufte-margin">
+              {p.facts && p.facts.length > 0 && (
+                <div class="margin-block">
+                  <p class="margin-heading">Võtmefaktid</p>
+                  <div class="fact-list">
+                    {p.facts.map((f) => (
+                      <div class="fact-item">
+                        <div class="fact-figure">{f.figure}</div>
+                        <div class="fact-label">{f.label}</div>
+                        {f.source && <div class="fact-source">Allikas: {f.source}</div>}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </aside>
+          </div>
+
+          {(p.items || []).map((it) => (
+            <div class="print-proposal">
+              <div class="prio-idrow">
+                <span class="prio-id">{it.id}</span>
+                <strong>{it.title}</strong>
+                {it.isRecommended ? (
+                  <span class="meta-chip is-rec">Põhisoovitus</span>
+                ) : (
+                  <span class="meta-chip">Täiendav</span>
+                )}
+                {(it.changeTypes || []).map((ct) => <span class="meta-chip is-type">{ct}</span>)}
+              </div>
+              <blockquote class="coalition-quote" style="margin: 0.4rem 0 0.55rem;">
+                „{it.coalitionText}“
+              </blockquote>
+              <dl class="prio-kv">
+                {it.decider && (<><dt>Otsustaja</dt><dd>{it.decider}</dd></>)}
+                {it.eeelRole && (<><dt>EEEL-i panus</dt><dd>{it.eeelRole}</dd></>)}
+                {it.background && (<><dt>Taust</dt><dd set:html={renderInline(it.background)} /></>)}
+              </dl>
+            </div>
+          ))}
+        </div>
+      ))}
+    </section>
+  )}
+
+  <script>
+    document.querySelectorAll('#print-checks input[type="checkbox"]').forEach((cb) => {
+      const input = cb as HTMLInputElement;
+      const targetId = input.getAttribute('data-chapter');
+      if (!targetId) return;
+      input.addEventListener('change', () => {
+        const sec = document.getElementById(targetId);
+        sec?.classList.toggle('hidden', !input.checked);
+        const tocItem = document.querySelector(`[data-toc="${targetId}"]`);
+        tocItem?.classList.toggle('hidden', !input.checked);
+      });
+    });
+  </script>
+</BaseLayout>

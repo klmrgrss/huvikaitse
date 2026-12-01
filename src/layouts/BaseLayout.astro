@@ -50,6 +50,9 @@ const footerEmail = site.footerEmail || 'eeel@eeel.ee';
           {data.analyses.length > 0 && (
             <a href={`${base}/analuusid/`} class:list={['nav-link', { active: activeNav === 'analuusid' }]}>Analüüsid</a>
           )}
+          <button type="button" class="nav-print-btn no-print" onclick="window.print()" title="Prindi see leht või salvesta PDF-ina">
+            Prindi
+          </button>
         </nav>
       </div>
     </header>
@@ -68,6 +71,7 @@ const footerEmail = site.footerEmail || 'eeel@eeel.ee';
           <a href={`mailto:${footerEmail}`}>{footerEmail}</a>
         </div>
         <div>
+          <a href={`${base}/trukk/`} class="no-print" style="margin-right: 0.9rem;">Kogu veeb väljatrükiks</a>
           Sünkroonitud: <span class="mono-num">{data.syncedAtDisplay}</span>
         </div>
       </div>

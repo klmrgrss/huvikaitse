@@ -133,6 +133,22 @@ a:hover {
   color: var(--ink);
   border-bottom-color: var(--ink);
 }
+.nav-print-btn {
+  background: none;
+  border: 1px solid var(--rule-strong);
+  padding: 0.12rem 0.55rem;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+.nav-print-btn:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+  background: var(--bg-subtle);
+}
 
 main {
   flex: 1;
@@ -1625,18 +1641,114 @@ body.compact-mode .prio-panel {
 }
 
 /* --------------------------------------------------------------------------
+   Full-Site Print Booklet (/trukk/)
+   -------------------------------------------------------------------------- */
+.print-controls {
+  border-top: 1.5px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+  padding: 1.25rem 0 1.4rem;
+  margin-bottom: 2rem;
+}
+.print-controls-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.print-primary-btn {
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.5rem 1.05rem;
+  cursor: pointer;
+}
+.print-primary-btn:hover {
+  opacity: 0.86;
+}
+.print-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1.35rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--ink);
+}
+.print-checks label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+}
+
+.print-cover {
+  margin-bottom: 2.25rem;
+}
+.print-toc {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+.print-toc ol {
+  margin: 0.5rem 0 0;
+  padding-left: 1.35rem;
+}
+.print-toc li {
+  margin-bottom: 0.35rem;
+}
+.print-toc-sub {
+  margin: 0.35rem 0 0.5rem;
+  padding-left: 1.25rem;
+  columns: 2;
+  column-gap: 2rem;
+  font-size: 0.92rem;
+}
+.print-toc-sub li {
+  break-inside: avoid;
+}
+
+.print-chapter {
+  padding-top: 2rem;
+  margin-top: 2.25rem;
+  border-top: 1.5px solid var(--ink);
+}
+.print-topic {
+  padding-top: 1.65rem;
+  margin-top: 1.65rem;
+  border-top: 1px solid var(--rule);
+}
+.print-pillar {
+  padding-top: 1.4rem;
+  margin-top: 1.4rem;
+  border-top: 1px solid var(--rule);
+}
+.print-proposal {
+  margin: 0.9rem 0;
+  padding: 0.75rem 0 0.75rem 0.9rem;
+  border-left: 2px solid var(--rule-strong);
+  border-bottom: 1px solid var(--rule);
+}
+
+/* --------------------------------------------------------------------------
    Print Stylesheet (Clean A4 PDF for meetings & handouts)
    -------------------------------------------------------------------------- */
 @media print {
   @page {
     size: A4 portrait;
-    margin: 14mm 14mm 16mm;
+    margin: 13mm 13mm 15mm;
+  }
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
   html, body {
     background: #ffffff !important;
     color: #111111 !important;
-    font-size: 10.5pt;
-    line-height: 1.45;
+    font-size: 10pt;
+    line-height: 1.44;
     padding-bottom: 0 !important;
   }
   .site-header,
@@ -1659,21 +1771,41 @@ body.compact-mode .prio-panel {
     padding: 0 !important;
   }
   .tufte-grid {
-    grid-template-columns: minmax(0, 1.85fr) minmax(180px, 1fr);
-    column-gap: 1.5rem;
+    grid-template-columns: minmax(0, 1.9fr) minmax(165px, 1fr);
+    column-gap: 1.35rem;
+  }
+  .print-chapter {
+    break-before: page;
+    border-top: none;
+    margin-top: 0;
+    padding-top: 0;
+  }
+  .print-topic {
+    break-before: page;
+    border-top: none;
+    margin-top: 0;
+    padding-top: 0;
+  }
+  .print-topic:first-of-type {
+    break-before: auto;
+    border-top: 1px solid var(--rule);
+    margin-top: 1rem;
+    padding-top: 1rem;
   }
   h1, h2, h3, .pillar-head {
     break-after: avoid;
   }
   .prio-card,
+  .print-proposal,
   .fact-item,
   .step-row,
   .timeline-item,
-  .kpi-row {
+  .kpi-row,
+  .tf-row {
     break-inside: avoid;
   }
   .prio-card {
-    grid-template-columns: minmax(0, 1fr) 170px;
+    grid-template-columns: minmax(0, 1fr) 160px;
     background: #ffffff !important;
   }
   .prio-panel {
@@ -1684,6 +1816,20 @@ body.compact-mode .prio-panel {
   }
   .table-wrap {
     overflow: visible !important;
+  }
+  table {
+    font-size: 8.5pt;
+    line-height: 1.35;
+  }
+  thead th {
+    font-size: 7pt;
+    padding: 0.4rem 0.45rem;
+  }
+  tbody td {
+    padding: 0.4rem 0.45rem;
+  }
+  .status-col {
+    white-space: normal !important;
   }
   body.compact-mode .pillar-facts,
   body.compact-mode .pillar-block,
