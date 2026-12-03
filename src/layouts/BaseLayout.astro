@@ -44,6 +44,9 @@ const footerEmail = site.footerEmail || 'eeel@eeel.ee';
         <a href={`${base}/`} class="brand-link">{siteName}</a>
         <nav class="main-nav" aria-label="Peamenüü">
           <a href={`${base}/pikk-vaade-2035/`} class:list={['nav-link', { active: activeNav === 'pikk-vaade' }]}>Pikk vaade 2035</a>
+          {data.ootused2027 && (
+            <a href={`${base}/ootused-2027/`} class:list={['nav-link', { active: activeNav === 'ootused-2027' }]}>Ootused 2027–2031</a>
+          )}
           <a href={`${base}/hankeseire/`} class:list={['nav-link', { active: activeNav === 'hankeseire' }]}>Hankeseire</a>
           <a href={`${base}/transpordimaksud/`} class:list={['nav-link', { active: activeNav === 'transpordimaksud' }]}>Transpordimaksud</a>
           <a href={`${base}/teemad/`} class:list={['nav-link', { active: activeNav === 'teemad' }]}>Teemad ({data.counts.topics})</a>

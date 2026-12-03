@@ -32,6 +32,18 @@ const searchDocs = [
     summary: `Ülevaade ${steps.length} suure sammu ja ${klimTotal} tegevuse täitmisest ning ${data.counts.kpis} aastate lõikes jälgitavat seiremõõdikut.`,
     haystack: 'ehituse pikk vaade 2035 töölaud seiremõõdikud kpi klim kontratsüklilisus solidaarvastutus kutsesüsteem',
   },
+  ...(data.ootused2027
+    ? [
+        {
+          title: data.ootused2027.title || 'Ootused ja prioriteedid 2027–2031',
+          route: `${base}/ootused-2027/`,
+          group: 'Prioriteedid',
+          summary: `${data.ootused2027.counts?.pillars || 6} strateegilist suunda ja ${data.ootused2027.counts?.items || 12} ettepanekut Eesti ehitus- ja elukeskkonnapoliitika kujundamiseks aastateks 2027–2031.`,
+          haystack:
+            'ootused 2027 2030 2031 prioriteedid riigikogu valimised koalitsioonileping ettepanekud suunad tagasiside',
+        },
+      ]
+    : []),
   {
     title: 'Hankeseire — avalikud ehitus- ja projekteerimishanked (RHR 2021–2026)',
     route: `${base}/hankeseire/`,
